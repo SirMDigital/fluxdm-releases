@@ -8,7 +8,7 @@
 Multi-connection downloads, videos from 1000+ sites and a built-in torrent client in one small app,
 and your PC and phone working together.
 
-[![Download](https://img.shields.io/github/v/release/MohammadFakih02/fluxdm-releases?label=download&color=e9c98f)](https://github.com/MohammadFakih02/fluxdm-releases/releases/latest)
+[![Download](https://img.shields.io/github/v/release/SirMDigital/fluxdm-releases?label=download&color=e9c98f)](https://github.com/SirMDigital/fluxdm-releases/releases/latest)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -21,7 +21,7 @@ and your PC and phone working together.
 
 | | |
 |---|---|
-| **Windows 10 / 11** | `FluxDM-Setup-<version>.exe` from the [latest release](https://github.com/MohammadFakih02/fluxdm-releases/releases/latest). Installs for your account only, no admin needed. |
+| **Windows 10 / 11** | `FluxDM-Setup-<version>.exe` from the [latest release](https://github.com/SirMDigital/fluxdm-releases/releases/latest). Installs for your account only, no admin needed. |
 | **Android 7 or newer** | `FluxDM-Android-<version>.apk` from the same release, or scan the QR code in FluxDM on your PC (**Devices → Get the Android app**). |
 
 Both update themselves: FluxDM checks for a new version, verifies its signature and installs it when nothing is
@@ -66,7 +66,7 @@ current Windows 10 (the setup adds it if it's missing).
 - **Game and app artwork:** downloads get their real banner and icon from Steam, the Microsoft Store, PlayStation,
   GOG and more, including covers for Switch, Wii, GameCube, Wii U, DS, 3DS, PS1-PS3, PSP and retro consoles, and the window takes on the colours of what you're downloading.
 - **Arabic** on the PC too, with a right-to-left layout (**Settings → Language**).
-- Five complete looks, background colours, glass styles and app icon colours in **Settings → Appearance**.
+- Complete looks, background colours, glass styles, glass themes (Frost, Aurora, Smoke, Crystal, Obsidian) with panel, edge, blur and menu opacity controls, and app icon colours in **Settings → Appearance**.
 
 ### Catches downloads for you
 - The **browser extension** for Waterfox and Firefox (signed by Mozilla, one-click install from **Settings → Browser extension**) and Chrome, Edge, Brave, Opera and Vivaldi. A newer, not yet signed version can be installed by hand in browsers with signature checks turned off (`xpinstall.signatures.required` set to false); Settings shows both versions.
@@ -117,7 +117,7 @@ does differently and why.
 - Devices talk only on your home network, after you pair them on both screens.
 
 What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an idea?
-[Open an issue](https://github.com/MohammadFakih02/fluxdm-releases/issues/new/choose).
+[Open an issue](https://github.com/SirMDigital/fluxdm-releases/issues/new/choose).
 
 ## Command line
 

@@ -2,6 +2,21 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 3.9.8 — 2026-12-22
+- Details header in narrower windows (such as a laptop): a download's name no longer gets squeezed onto two lines by the status and buttons beside it; they move to the row below when the name needs the room.
+- A download's name in the details header gets smaller when it doesn't fit, so the whole name shows instead of being cut off, also in very narrow windows.
+- New glass themes in Settings > Appearance > Glass and line: Frost, Aurora, Smoke, Crystal and Obsidian, each in dark and light mode, next to the usual Classic look.
+- New opacity and glass options in the same card: Panel opacity, Glass blur, Edge highlight, and how solid menus, drop-downs and dialogs are. Each previews right away, and Reset puts a slider back on the Glass setting.
+- Two new looks in "Choose a look…": Aurora and Obsidian.
+- Low performance mode now also turns off the blur under menus in the Add window and notifications.
+- Rename now accepts names like COM0.txt and LPT0.txt, which Windows allows and FluxDM already used for downloads.
+- Archive check: a RAR with a wrong password is reported as encrypted (not testable) instead of "stopped with code 11".
+- Torrents: ticking or unticking files no longer adds padding files to the download's size.
+- Split downloads: a failed save of the parts list no longer leaves a temporary file next to the parts.
+- Phone remote page: the speed limit lists no longer collect extra listeners each time they refresh.
+- Updates now come from the new home of the FluxDM releases page, github.com/SirMDigital/fluxdm-releases. Nothing to do: a saved update source moves over by itself, and old links still work.
+- Behind-the-scenes code cleanup to make FluxDM easier to maintain; nothing changes in how the app looks or works.
+
 ## 3.9.7 — 2026-12-18
 - Dragging the name column's edge in the peers and files tables now follows the mouse, including in narrow panes.
 - Resizing columns in wide or narrow panes no longer makes the other columns jump when you let go.
