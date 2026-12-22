@@ -2,6 +2,18 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 3.9.9 — 2026-12-22
+- Details header on short windows (such as a laptop with 125% scaling): a download's banner shows its whole picture again instead of a thin slice, using up to 38% of the window's height.
+- Very high display scaling (about 175-200% on a laptop): the sidebar, download cards, bottom bar and details pane get more compact, so more downloads fit and the tabs and the start of their page show without scrolling.
+- New in Settings > Appearance > Glass and line: Wallpaper shows your desktop through the window, clear or blurred, with a slider for the tint (light mode keeps more of its background, so text stays readable). It works with every glass theme and is off until you turn it on. Blurred needs Windows 11 22H2 or newer, and Windows can show a plain colour instead while another window is active. The new "Crystal" look uses it.
+- Details header: the icon and name sit right above the buttons, leaving more of the picture free.
+- Game logos in the details header are sized by their shape: stacked and square logos are no longer tiny, wide ones keep a readable size, and they stay smaller where the header itself is small.
+- Game names no longer use special fonts, on the PC and the phone. "Game titles" in Settings is now Logo or Text.
+- Table view: names no longer show through the column headings while scrolling, in every theme.
+- Arabic: two messages about Telegram links showed question marks instead of text.
+- The details header no longer shows the "Torrent" and "trackers working" labels; the Trackers tab still says which trackers work.
+- Behind-the-scenes code cleanup (translation tables, style sheets, small shared helpers); nothing changes in how the app looks or works.
+
 ## 3.9.8 — 2026-12-22
 - Details header in narrower windows (such as a laptop): a download's name no longer gets squeezed onto two lines by the status and buttons beside it; they move to the row below when the name needs the room.
 - A download's name in the details header gets smaller when it doesn't fit, so the whole name shows instead of being cut off, also in very narrow windows.
