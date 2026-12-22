@@ -2,6 +2,35 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.0 — 2026-12-22
+- Phone, Add download: files and torrents show their banner and icon before you start them, like the Add window on the PC.
+- Add window on the PC: a download sent by the browser with its file name shows its artwork too.
+- Arabic: several hundred texts that still showed in English are translated, on the PC and the phone: "Upload limit", "Save", parts of Settings, Queues and Options, error messages, device messages, time left ("20 s" is now "20 ث"), the tray menu and its tooltip. Sentences that mixed both languages, and counts such as "2 downloads", now read properly.
+- Arabic: words in the Connections table are no longer broken into separate letters, and numbers that update no longer flash in English.
+- Arabic on the phone: sizes read "1.20 GB" instead of "GB 1.20", and speeds and times in a download's details line up on the right. Counts use the right word form ("تنزيلين", "16 اتصالًا"), and queue and tag names stay as you typed them, in lists and details too. Messages about names with a "·" in them, finish-action notices from paired devices and .pkg check results are translated as well.
+- Arabic: the reasons behind a status are translated too: what a download is checking or waiting for, why it stopped or is not shared, what the Health tab says happened, and why sending to another device failed.
+- Arabic: results for several downloads moved between devices are translated line by line, names with a ":" in them stay whole, and the phone knows the same engine messages as the PC. The connection details of a torrent peer are translated too.
+- Arabic on the phone: messages about an unplugged drive or a split part whose file changed, shown for a paired PC, are translated too.
+- Speeds and downloaded sizes keep two decimals while a download runs, so the text beside them no longer jumps left and right.
+- Wallpaper behind the window has a new choice, Adjustable blur, with a slider from sharp to very soft. It shows your wallpaper only, not the windows in between. The blur there was is now called Frosted.
+- Light mode: the selected download is readable again when it has a banner picture. The picture now lies under a light layer instead of a dark one, for every glass theme and art strength, and its small text is darker so it reads on dark artwork too.
+- Details header on a laptop: tall banners show nearly their whole picture, using up to 62% of the window's height like on a big screen, instead of about half of it.
+- Programs that Steam also sells, such as EaseUS Partition Master, are no longer listed under Games. Downloads already in the list are corrected by themselves when covers are looked up online.
+- Details header: the site's name above the title is gone; the Link line below shows it.
+- Details: the folder, link and check results take one line each. Long ones are cut with "…" and show whole when you point at them; a good archive check says how many files match, a damaged one keeps its full message.
+- The sort bar above the downloads no longer puts the download count over the Group box when the list is a bit narrow.
+- Arabic: an error from another device inside FluxDM's own message ("Not paired with …: …", "… didn't do it: …") is one translated sentence instead of a garbled mix, and a name with "·" or ":" in it stays whole in messages instead of being cut in two. PC messages about another device or a browser ("Couldn't read Laptop's queues: …", "Couldn't open Chrome: …") translate with their reason.
+- Arabic: download names are no longer partly translated in progress and add messages (a file called "Stop Motion.mp4" or "Version 2.zip"); only counts such as "3 downloads" are. Fewer half-translated messages overall.
+- Arabic: your queue names stay as you typed them everywhere, also in "Waiting in …", "Waiting for Wi-Fi · …", the details header, download cards and Group by Queue headings. Only "Main queue" and "No queue" are translated, now also in "Added … to queue Main queue".
+- Arabic: translating is faster on the phone and the PC, especially the speed line that changes every second. Count forms, numbers next to "os error", the list of missing parts ("الأجزاء 3 و4 و7") and a few words are corrected, and the queue's "Clear" button reads "مسح" again.
+- Wallpaper Adjustable blur: the picture stays lined up after dragging the window, a tiled small picture no longer freezes the window, and the blur slider moves more smoothly.
+- Add window: menus on the Classic glass theme look as they did in 3.9.7 again.
+- Details: the name is sized right away when you switch downloads, and "Checked after saving" takes one line like the folder and the link when everything matched; a result with a warning shows in full.
+- Downloads of unknown size keep two decimals while they run too.
+- Programs sold on Steam are recognised more reliably: FluxDM asks the US store first and your own store when the US one doesn't sell the app, accounting software counts as a program, and one app missing from the store no longer holds up the check for the others.
+- The update window shows long release notes in full, cut after a whole line only past 6000 characters.
+- Phone, Add a download: a picture that can't load isn't asked for again on every redraw.
+
 ## 3.9.9 — 2026-12-22
 - Details header on short windows (such as a laptop with 125% scaling): a download's banner shows its whole picture again instead of a thin slice, using up to 38% of the window's height.
 - Very high display scaling (about 175-200% on a laptop): the sidebar, download cards, bottom bar and details pane get more compact, so more downloads fit and the tabs and the start of their page show without scrolling.
