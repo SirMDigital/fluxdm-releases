@@ -2,6 +2,27 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.1 — 2026-12-23
+- Settings → Appearance starts with ten ready-made looks: click a picture and the whole window changes. "Original" brings back the look FluxDM starts with. Below it are only the basics: dark or light, accent colour, app icon, how much FluxDM shows, effects and one animation speed for everything.
+- The detailed options (glass, wallpaper, background colours, art strength, separate animation speeds, sidebar categories) are all still there, under Advanced.
+- Settings has 8 pages instead of 13: Appearance, General, Downloads, Browser, Videos and audio, Torrents, Notifications, Updates and help. Rarely needed options are under "More options" on each page, and the search finds them there.
+- Settings texts are shorter and plainer, in English and Arabic. The "File already exists" question uses the same words: Skip, Keep both, Replace.
+- On the PC, picking an accent colour switches off "Match the game's art", so the colour you pick is the one you see.
+- Fixed: saving Settings on the PC emptied "Folders other devices may save into", "Always add these trackers" and "Don't download files matching", even if you changed nothing. If a paired device can no longer save where it used to, add the folders again under Settings → Downloads → More folders.
+- Notifications follow your Glass and Panel opacity settings, and stay at least 80% solid so you can always read them. Solid and Low performance keep them fully solid.
+- Fixed: a notification could be cut off at the bottom, and a small game picture ended in a hard line instead of fading out.
+- Fixed: a speed limit such as 1500 KB/s changed by a few KB/s when Settings was saved.
+- Queues: the options you use most (when it starts, how many at once, speed limit, what happens at the end) are in one row under the queue's name, with the start time under them only when you pick one. The list of downloads follows, so everything fits without scrolling.
+- Queues: "Force apps to close" is under More options, which opens by itself for a queue that has it on. A small line under the row says that shutting down waits 60 seconds and can be cancelled.
+- The tour outlines the Speed schedule itself instead of the whole Downloads page, its outline fits what it points at in Settings, and speed schedule rules fit in a narrow window.
+- Settings search also finds a folded part by its name, such as "Advanced".
+- A ready-made look also resets art blur, the progress line glow and "Art only for the selected download", so it always looks the same.
+- Phone: Appearance has one animation speed for everything, and its detailed options are under Advanced. It has the Original look and the silver accent too, and the marked look follows every change. Long app icon names in Arabic are no longer cut.
+- The glowing square around the logo in the title bar is gone, and the logo is a little larger.
+- Light mode: the accent colours have a visible edge, and the one you reach with the keyboard is marked.
+- Arabic: "750k", "F2" and "1080p" are no longer turned around, and the "File already exists" question is fully translated.
+- Arabic: sentences with a number, such as "0 = بلا حد", read in the right order, so do examples such as "en.*,ar.*", and Light mode is called "فاتح".
+
 ## 4.0.0 — 2026-12-22
 - Phone, Add download: files and torrents show their banner and icon before you start them, like the Add window on the PC.
 - Add window on the PC: a download sent by the browser with its file name shows its artwork too.

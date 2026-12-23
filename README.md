@@ -65,11 +65,11 @@ current Windows 10 (the setup adds it if it's missing).
 ### Looks good
 - **Game and app artwork:** downloads get their real banner and icon from Steam, the Microsoft Store, PlayStation,
   GOG and more, including covers for Switch, Wii, GameCube, Wii U, DS, 3DS, PS1-PS3, PSP and retro consoles, and the window takes on the colours of what you're downloading.
-- **Arabic** on the PC too, with a right-to-left layout (**Settings → Language**).
-- Complete looks, background colours, glass styles, glass themes (Frost, Aurora, Smoke, Crystal, Obsidian) with panel, edge, blur and menu opacity controls, and app icon colours in **Settings → Appearance**.
+- **Arabic** on the PC too, with a right-to-left layout (**Settings → General**).
+- Ten ready-made looks, accent and app icon colours in **Settings → Appearance**; its **Advanced** part holds glass themes (Frost, Aurora, Smoke, Crystal, Obsidian), panel, edge, blur and menu opacity, wallpaper and background colours.
 
 ### Catches downloads for you
-- The **browser extension** for Waterfox and Firefox (signed by Mozilla, one-click install from **Settings → Browser extension**) and Chrome, Edge, Brave, Opera and Vivaldi. A newer, not yet signed version can be installed by hand in browsers with signature checks turned off (`xpinstall.signatures.required` set to false); Settings shows both versions.
+- The **browser extension** for Waterfox and Firefox (signed by Mozilla, one-click install from **Settings → Browser**) and Chrome, Edge, Brave, Opera and Vivaldi. A newer, not yet signed version can be installed by hand in browsers with signature checks turned off (`xpinstall.signatures.required` set to false); Settings shows both versions.
 - **Fresh links:** when a link expires, open the download page and click Download again, and FluxDM resumes with the new link. Downloading an unfinished file again asks before adding it twice. Sites that make the download themselves stay in the browser.
 - Copy a link and FluxDM offers to download it. Drag links, `.txt` lists or `.torrent` files onto the window.
 - FluxDM can be your `magnet:` link handler.

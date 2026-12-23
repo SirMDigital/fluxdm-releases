@@ -26,7 +26,7 @@ Start Menu. It also opens .torrent files with FluxDM.
 
 3. BROWSER EXTENSION (catches downloads from your browser)
 ----------------------------------------------------------
-In FluxDM, click Settings (top bar), then "Browser extension" on the left. You'll see a button for
+In FluxDM, click Settings (top bar), then "Browser" on the left. You'll see a button for
 each browser on your PC.
 
 Firefox (also Waterfox, LibreWolf, Floorp, Zen):
