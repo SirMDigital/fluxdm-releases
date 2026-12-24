@@ -2,6 +2,10 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.2 — 2026-12-24
+- Phone: updating FluxDM inside the app is much faster while other downloads are running. The update now comes over 8 connections instead of one and goes on where it stopped when the connection drops.
+- Less work in the background with long queues and torrents of many files, and the icon, cover and banner of a new game load at the same time instead of one after the other.
+
 ## 4.0.1 — 2026-12-23
 - Settings → Appearance starts with ten ready-made looks: click a picture and the whole window changes. "Original" brings back the look FluxDM starts with. Below it are only the basics: dark or light, accent colour, app icon, how much FluxDM shows, effects and one animation speed for everything.
 - The detailed options (glass, wallpaper, background colours, art strength, separate animation speeds, sidebar categories) are all still there, under Advanced.
