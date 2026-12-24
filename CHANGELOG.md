@@ -2,6 +2,25 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.3 — 2026-12-24
+- Animations are "Fast" by default, also for everyone who updates. A speed you chose yourself stays; "Normal" was the old default, so pick it again in Settings → Appearance if you want it back.
+- Queues window: another device's queues can now be changed like this device's own. Take downloads out (✕, "Clear", "Take out finished"), pause or resume them, move them to another queue, or remove them completely, whether they are running or finished. The ⋯ button and a right-click show the choices.
+- Drag downloads from one queue onto another in the Queues window, several at once with Ctrl or Shift. On the PC you can also drag downloads from the main list onto a queue in the sidebar.
+- Open a queue in the sidebar and its downloads are listed in the order they start, with their number. Drag one up or down to change the order, or use Alt+↑ / Alt+↓ or right-click → Order in queue (start first, move up, move down, start last). It works for another device's queues too, once that device has this version. Finished downloads show a ✓ and stay at the end.
+- The bar above the list of an open queue is one tidy row: name and state on the left, Stop and Edit on the right.
+- Phone: each download in a queue has a ⋮ button with the same choices as in the list.
+- Fixed: a finished torrent could make the whole list stop reacting while its drive or the torrent engine was busy.
+- Fixed: a queue that shuts down or sleeps at the end could wait forever after an unfinished download was moved out of it, and a running download moved into a queue didn't count there.
+- Several downloads moved to a queue together keep the order of the list.
+- "When it finishes" can be changed or switched off until the very end of a download, and the last step now says "Finishing…" or "Moving files…" instead of staying on "Checking 100%".
+- Paired devices find each other again after moving between two routers at home, also when the router doesn't pass on FluxDM's "I'm here" messages. On mobile data FluxDM doesn't look for them.
+- When a device is on the same network but its firewall blocks FluxDM, the error says so, its dot turns amber instead of green, and FluxDM keeps trying. The warning on that device now also shows when Tailscale still gets through.
+- A paired device can no longer pick a network folder you didn't allow while that folder can't be looked up.
+- On mobile data with the phone's hotspot or USB sharing on, FluxDM no longer looks for paired devices on your other home networks; that used mobile data. A PC with a built-in mobile modem doesn't count that connection as a home network either.
+- "Order in queue" and Alt+↑ / Alt+↓ work while the open queue is listed in its start order, so an order change is always one you can see.
+- Fixed: after a press on a selected row whose button went up outside the window, the next Ctrl+click on that row could do nothing.
+- Diagnostics report: names with "&" in a download's link, and some with "+", were normally hidden only by a second check. The main check now recognises them too.
+
 ## 4.0.2 — 2026-12-24
 - Phone: updating FluxDM inside the app is much faster while other downloads are running. The update now comes over 8 connections instead of one and goes on where it stopped when the connection drops.
 - Less work in the background with long queues and torrents of many files, and the icon, cover and banner of a new game load at the same time instead of one after the other.
