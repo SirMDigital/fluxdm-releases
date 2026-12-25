@@ -2,6 +2,14 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.5 — 2026-12-25
+- Fixed: the bar of a FluxDM update could jump forward and backward. The update could be started more than once (from its window, from Settings, or by FluxDM itself) and each start downloaded it again on the same bar. Now only one runs, and every window shows that one, also when you open it in the middle.
+- On the PC, an update download whose connection breaks goes on from where it stopped instead of failing. An automatic update that failed is tried again after an hour, not a day.
+- "Update to …" could stay hidden for a day when the check was faster than the window. A FluxDM that waits for a quiet moment to update now also notices a newer version meanwhile.
+- Phone: when the update finishes downloading while you are in another app, the installer opens when you come back to FluxDM. Before, it never opened and the update had to be downloaded again.
+- Setup files of earlier updates no longer stay behind in the Windows temp folder.
+- Dragging downloads looks the same every time: a card with the name follows the pointer inside FluxDM. Before, a finished download that was already selected showed Windows' big file picture with "Copy" instead. Over another program it still becomes a file drag, so finished files can be dropped in Explorer.
+
 ## 4.0.4 — 2026-12-25
 - Fixed: "When it finishes" (shut down, restart, sleep, close FluxDM) could stay waiting after a download finished, with the PC still on in the morning, until FluxDM was restarted. Its notices (the countdown window, the toast, paired devices) could hold the action up, and the finished download kept counting as running.
 - Fixed: on Windows, torrents could stop getting µTP peers for the rest of the session after a peer went away (the log then repeated "dispatcher dead" every 10 seconds). Only plain TCP peers were left until FluxDM was restarted.
