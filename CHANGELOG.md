@@ -2,6 +2,13 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.4 — 2026-12-25
+- Fixed: "When it finishes" (shut down, restart, sleep, close FluxDM) could stay waiting after a download finished, with the PC still on in the morning, until FluxDM was restarted. Its notices (the countdown window, the toast, paired devices) could hold the action up, and the finished download kept counting as running.
+- Fixed: on Windows, torrents could stop getting µTP peers for the rest of the session after a peer went away (the log then repeated "dispatcher dead" every 10 seconds). Only plain TCP peers were left until FluxDM was restarted.
+- The diagnostics report now shows what the finish action did and when (waiting, countdown, the request to Windows, how it ended).
+- Fixed: Start on a queue sometimes did nothing the first time, so it had to be pressed again. The button no longer changes under the pointer while you press it, and a Start right after a Stop now also starts the downloads that were still stopping.
+- Queues window: dragging a download is smooth now. A card with its name follows the pointer and a line shows where it will go, instead of a see-through picture of the row and a "not allowed" sign between rows. Esc calls the drag off.
+
 ## 4.0.3 — 2026-12-24
 - Animations are "Fast" by default, also for everyone who updates. A speed you chose yourself stays; "Normal" was the old default, so pick it again in Settings → Appearance if you want it back.
 - Queues window: another device's queues can now be changed like this device's own. Take downloads out (✕, "Clear", "Take out finished"), pause or resume them, move them to another queue, or remove them completely, whether they are running or finished. The ⋯ button and a right-click show the choices.

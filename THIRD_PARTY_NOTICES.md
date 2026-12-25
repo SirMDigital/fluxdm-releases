@@ -5,6 +5,7 @@ FluxDM's own code is MIT-licensed (see `LICENSE`). It includes or downloads thes
 | Component | Where | License |
 |---|---|---|
 | [librqbit](https://github.com/ikatson/rqbit) 9.0.1 (`librqbit`, `librqbit-peer-protocol`, `librqbit-tracker-comms`), patched | `src-tauri/vendor/` (changes listed in `src-tauri/vendor/PATCHES.md`) | Apache-2.0, `src-tauri/vendor/LICENSE-APACHE` |
+| [librqbit-utp](https://github.com/ikatson/librqbit-utp) 0.7.0, patched | `src-tauri/vendor/librqbit-utp` (change listed in `src-tauri/vendor/PATCHES.md`) | Apache-2.0, `src-tauri/vendor/librqbit-utp/LICENSE` |
 | [Tauri](https://tauri.app) and the other Rust crates | `src-tauri/Cargo.lock` | MIT and/or Apache-2.0 (each crate's own) |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | downloaded on Windows; bundled as Python bytecode on Android | Unlicense; Android assets include YTDLP-LICENSE.txt |
 | [FFmpeg](https://ffmpeg.org) | downloaded on Windows only; absent from Android | LGPL/GPL (depending on the Windows build) |
