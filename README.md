@@ -78,7 +78,7 @@ current Windows 10 (the setup adds it if it's missing).
 - FluxDM can be your `magnet:` link handler.
 
 ### Your PC and phone, together
-- **Devices:** FluxDM finds your other PCs and your phone on your home network. Pair once, like Bluetooth.
+- **Devices:** FluxDM finds your other PCs and your phone on your home network. Pair once, like Bluetooth. Away from home, paired devices can also reach each other over [Tailscale](https://tailscale.com), if you use it on both.
 - **See and control** another device's downloads live, right in your own list. Remove them with a confirmation, or move them to a folder, USB drive or SD card on that device (both devices need 3.6.0 or newer). Choose which files of another device's torrent to download, and set its speed limits and banners.
 - **Download on another device:** pick it under "Download on" in the Add window.
 - **Send files and folders** between devices, with progress on both screens; a broken transfer resumes.
@@ -119,7 +119,7 @@ FluxDM or use its Browse tab. **Settings → On this phone** lists what else the
 - No account, no ads, no telemetry. Your download list and settings stay on your devices.
 - Artwork lookups send a download's name to the store it searches (Steam, Microsoft Store…); turn off **Find game pictures online** in **Settings → Appearance → Advanced** to stop them.
 - Updates are signed (Ed25519) and checked before they install.
-- Devices talk only on your home network, after you pair them on both screens.
+- Devices work together only after you pair them on both screens. They talk directly over your home network, or over Tailscale or another VPN if you use one. FluxDM has no server in between.
 
 What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an idea?
 [Open an issue](https://github.com/SirMDigital/fluxdm-releases/issues/new/choose).
