@@ -12,6 +12,7 @@ and your PC and phone working together.
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Donate](https://img.shields.io/badge/donate-%E2%99%A5-e9c98f)](DONATE.md)
 
 <img src="docs/screenshots/pc-main.png" width="900" alt="FluxDM main window with downloads, game artwork and the details panel">
 
@@ -127,6 +128,10 @@ What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an
 | `FluxDM.exe --tray` | starts hidden in the tray (used by *Start with Windows*) |
 | `FluxDM.exe --exit` | asks the running copy to pause everything, save and quit |
 | `FLUXDM_DATA=<folder>` | uses another data folder; such a copy runs beside the normal one (for testing) |
+
+## Support FluxDM
+
+FluxDM is free, and every feature stays free. If you'd like to help, you can [donate](DONATE.md) any amount by card or with Whish.
 
 ## Credits
 
