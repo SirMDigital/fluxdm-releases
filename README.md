@@ -145,4 +145,4 @@ Windows only), [Tauri](https://tauri.app) (MIT/Apache-2.0). Android also bundles
 
 ## License
 
-[MIT](LICENSE) © 2026 Mohammad Fakih. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for what FluxDM uses and their licences.
+[MIT](LICENSE) © 2026 Mohammad Fakih and SirMDigital. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for what FluxDM uses and their licences.
