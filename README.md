@@ -27,8 +27,8 @@ and your PC and phone working together.
 | **Windows 10 / 11** | `FluxDM-Setup-<version>.exe` from the [latest release](https://github.com/SirMDigital/fluxdm-releases/releases/latest). Installs for your account only, no admin needed. |
 | **Android 7 or newer** | `FluxDM-Android-<version>.apk` from the same release, or scan the QR code in FluxDM on your PC (**Devices → Get the Android app**). |
 
-Both update themselves: FluxDM checks for a new version, verifies its signature and installs it when nothing is
-downloading. The files aren't code-signed, so Windows SmartScreen may say "Windows protected your PC": click
+Both update from inside the app: FluxDM checks for a new version every day and verifies its signature. On a PC it can
+install it by itself when nothing is downloading and its window is closed; Android asks you to confirm. The files aren't code-signed, so Windows SmartScreen may say "Windows protected your PC": click
 **More info → Run anyway**. On Android, allow installing apps from your browser or file manager when asked.
 
 FluxDM needs nothing else installed. On Windows it uses Microsoft Edge WebView2, which comes with Windows 11 and
@@ -47,7 +47,7 @@ current Windows 10 (the setup adds it if it's missing).
 
 ### Videos and audio
 - YouTube, public Telegram posts and 1000+ other sites, up to 4K, audio-only MP3/M4A, or whole playlists.
-- On Windows, yt-dlp and FFmpeg are fetched from their official releases the first time you need them. Android packages CPython, yt-dlp and QuickJS inside the APK and uses Android MediaMuxer; see [Android engine build and validation notes](tools/android-engine/README.md).
+- On Windows, yt-dlp and FFmpeg are fetched from their official releases the first time you need them. On Android everything needed is already in the app.
 
 ### Built-in torrent client
 - Magnet links and `.torrent` files, with TCP + µTP, DHT, UPnP and fast resume.
@@ -109,13 +109,13 @@ Open and Share, swipe to pause or remove, and a notification per download.
 <img src="docs/screenshots/phone-settings.png" width="200" alt="Settings on Android">
 </div>
 
-Video downloads and the browser extension are Windows-only; **Settings → On this phone** lists what the phone app
-does differently and why.
+Videos download on the phone too. The browser extension is only for browsers on a PC: on the phone, share a link to
+FluxDM or use its Browse tab. **Settings → On this phone** lists what else the phone app leaves out.
 
 ## Privacy and security
 
 - No account, no ads, no telemetry. Your download list and settings stay on your devices.
-- Artwork lookups send a download's name to the store it searches (Steam, Microsoft Store…); you can turn them off in Settings → Appearance.
+- Artwork lookups send a download's name to the store it searches (Steam, Microsoft Store…); turn off **Find game pictures online** in **Settings → Appearance → Advanced** to stop them.
 - Updates are signed (Ed25519) and checked before they install.
 - Devices talk only on your home network, after you pair them on both screens.
 
