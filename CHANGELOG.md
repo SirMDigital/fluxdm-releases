@@ -2,6 +2,14 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.8 — 2026-12-29
+- Fixed: selecting another download made the lines "Saving to", "Link" and "Checked after saving" jump up and down. The boxes and lines now change in one go, and the lines keep their left edge.
+- Phone, a download's page: the name is smaller, and the bar with the back arrow has no strip, line or circle over the picture any more (it still turns solid when you scroll).
+- Magnet links and .torrent files: **Make FluxDM the default** (Settings, Torrents) now does both, and running programs notice at once. If another torrent app is on Windows' own Default apps list too, as newer ones such as qBittorrent 5 are, only you can choose between them: FluxDM's page of that list then opens, instead of the whole list, and you choose FluxDM there once.
+- Fixed: giving magnet links back to the other app could do nothing, because Windows kept choosing FluxDM. **Give them back** now returns links and .torrent files, and updates of FluxDM leave that as it is.
+- Fixed: Ctrl+click in the Trackers tab could mark a second row further up or down. A tracker that you added and that the .torrent file has too was listed twice, and both rows were marked together. Each tracker is now listed once, on PC and phone.
+- Trackers tab: **Copy trackers** is above the list, as the buttons of Peers and Files are. It was below it and cut off with a long list.
+
 ## 4.0.7 — 2026-12-29
 - Fixed: **Set up** for the browser extension stopped with "The requested operation cannot be performed on a file with a user-mapped section open (os error 1224)" in every browser while Firefox, Waterfox or another of their family with the extension was open.
 - A paused torrent no longer shows empty boxes for speed, peers, time left and availability: only what it uploaded and when it was started. The boxes fade out and in, and the others move to their new place (Animations off, or Low performance: at once).

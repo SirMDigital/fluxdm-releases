@@ -23,6 +23,6 @@ Only for people who have the Whish app.
 
 ## Good to know
 
-- A donation is a gift. It buys nothing extra: every feature is free for everybody.
+- A donation is a gift. It buys nothing extra: every feature is free for everybody. It isn't tax-deductible.
 - Only use the links on this page. FluxDM never asks for money in a message.
 - Please don't send money if the law where you live, or sanctions, forbid it.
