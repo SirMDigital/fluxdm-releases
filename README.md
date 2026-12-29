@@ -72,7 +72,9 @@ current Windows 10 (the setup adds it if it's missing).
 - Ten ready-made looks, accent and app icon colours in **Settings → Appearance**; its **Advanced** part holds glass themes (Frost, Aurora, Smoke, Crystal, Obsidian), panel, edge, blur and menu opacity, wallpaper and background colours.
 
 ### Catches downloads for you
-- The **browser extension** for Waterfox and Firefox (signed by Mozilla, one-click install from **Settings → Browser**) and Chrome, Edge, Brave, Opera and Vivaldi. A newer, not yet signed version can be installed by hand in browsers with signature checks turned off (`xpinstall.signatures.required` set to false); Settings shows both versions.
+- The **browser extension** for Firefox, Waterfox and similar browsers (signed by Mozilla), and for Chrome, Edge, Brave, Opera
+  and Vivaldi. **Settings → Browser → Set up** adds it for you in most of them. In Chrome, Edge, Brave and Opera that also turns
+  on Developer mode, which has to stay on; in Vivaldi you add it by hand, step by step.
 - **Fresh links:** when a link expires, open the download page and click Download again, and FluxDM resumes with the new link. Downloading an unfinished file again asks before adding it twice. Sites that make the download themselves stay in the browser.
 - Copy a link and FluxDM offers to download it. Drag links, `.txt` lists or `.torrent` files onto the window.
 - FluxDM can be your `magnet:` link handler.
@@ -98,6 +100,10 @@ The same engine with its own phone screens: Downloads, Browse, Queues and Device
 Open and Share, swipe to pause or remove, and a notification per download.
 
 - Queues can wait for **Wi-Fi, the charger or a battery level**, and scheduled queues start on time even after a restart.
+- **Settings → On this phone → Background downloads** shows what can stop downloads in the background (battery
+  optimization, the Restricted battery setting, notifications, pausing unused apps), with rows for the phone maker's
+  own switches on Samsung, Xiaomi, Huawei, Honor, Oppo, Realme, OnePlus, Vivo, Asus, Tecno, Infinix and itel phones,
+  and tips for Lenovo. When FluxDM was closed mid-download, it offers to resume those downloads the next time it opens.
 - A built-in **browser** keeps sites' sign-ins, so protected downloads just work.
 - Links and `.torrent` files shared from other apps open in FluxDM.
 - **Arabic** with a right-to-left layout, and layouts for **tablets and landscape**.
@@ -120,6 +126,7 @@ FluxDM or use its Browse tab. **Settings → On this phone** lists what else the
 - Artwork lookups send a download's name to the store it searches (Steam, Microsoft Store…); turn off **Find game pictures online** in **Settings → Appearance → Advanced** to stop them.
 - Updates are signed (Ed25519) and checked before they install.
 - Devices work together only after you pair them on both screens. They talk directly over your home network, or over Tailscale or another VPN if you use one. FluxDM has no server in between.
+- The browser extension hands links, page addresses and the site's cookies only to FluxDM on the same PC.
 
 What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an idea?
 [Open an issue](https://github.com/SirMDigital/fluxdm-releases/issues/new/choose).
