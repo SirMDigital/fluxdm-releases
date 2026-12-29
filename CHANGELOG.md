@@ -2,6 +2,12 @@
 
 What changed for people using FluxDM. Developer notes are in `PROJECT_STATE.md`.
 
+## 4.0.7 — 2026-12-29
+- Fixed: **Set up** for the browser extension stopped with "The requested operation cannot be performed on a file with a user-mapped section open (os error 1224)" in every browser while Firefox, Waterfox or another of their family with the extension was open.
+- A paused torrent no longer shows empty boxes for speed, peers, time left and availability: only what it uploaded and when it was started. The boxes fade out and in, and the others move to their new place (Animations off, or Low performance: at once).
+- Fixed: going through the tabs of the details fast, some clicks did nothing. A tab opens as soon as the mouse button goes down, there are no gaps between the tabs, and what is already known shows at once.
+- Peers tab: **Add peer** is at the end of the line that says how many are connected, not loose under it.
+
 ## 4.0.6 — 2026-12-29
 - Browser extensions, themes and user scripts are left to the browser, which installs or keeps them, instead of being caught by FluxDM: `.crx` (Chrome, Edge, Brave, Vivaldi, Opera), `.nex` (Opera), `.xpi` (Firefox, Waterfox, LibreWolf, Floorp, Zen), `.user.js`, and downloads from the extension stores. This mostly works with the extension you already have too. To save such a file with FluxDM anyway, use **Download with FluxDM** on its link, or add the link in FluxDM. The FluxDM browser extension is now 1.5.3; Chrome, Edge, Brave, Opera and Vivaldi get it with the FluxDM update at their next start.
 - "Check now" could answer "GitHub answered 403 Forbidden". GitHub answers only 60 of these questions an hour for a whole home connection. FluxDM (PC and phone) now looks at GitHub's normal release page when that is used up, and if that doesn't work either, it says when to try again.
