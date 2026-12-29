@@ -25,7 +25,7 @@ and your PC and phone working together.
 | | |
 |---|---|
 | **Windows 10 / 11** | `FluxDM-Setup-<version>.exe` from the [latest release](https://github.com/SirMDigital/fluxdm-releases/releases/latest). Installs for your account only, no admin needed. |
-| **Android 7 or newer** | `FluxDM-Android-<version>.apk` from the same release, or scan the QR code in FluxDM on your PC (**Devices → Get the Android app**). |
+| **Android 7 or newer** | `FluxDM-Android-<version>.apk` from the same release, or scan the QR code in FluxDM on your PC (**Devices → Get the Android app → More**). |
 
 Both update from inside the app: FluxDM checks for a new version every day and verifies its signature. On a PC it can
 install it by itself when nothing is downloading and its window is closed; Android asks you to confirm. The files aren't code-signed, so Windows SmartScreen may say "Windows protected your PC": click
@@ -89,7 +89,7 @@ current Windows 10 (the setup adds it if it's missing).
 <img src="docs/screenshots/pc-add.png" width="440" alt="The Add window">
 <br>
 <img src="docs/screenshots/pc-settings.png" width="440" alt="Settings, Appearance page">
-<img src="docs/screenshots/pc-devices.png" width="440" alt="Devices window with the QR code for the Android app">
+<img src="docs/screenshots/pc-devices.png" width="440" alt="Devices window with a paired laptop and phone">
 </div>
 
 ## FluxDM on Android
@@ -108,6 +108,8 @@ Open and Share, swipe to pause or remove, and a notification per download.
 <img src="docs/screenshots/phone-queues.png" width="200" alt="Queues tab on Android">
 <img src="docs/screenshots/phone-settings.png" width="200" alt="Settings on Android">
 </div>
+
+<sub>The games and films in these pictures are made up for the demo.</sub>
 
 Videos download on the phone too. The browser extension is only for browsers on a PC: on the phone, share a link to
 FluxDM or use its Browse tab. **Settings → On this phone** lists what else the phone app leaves out.
