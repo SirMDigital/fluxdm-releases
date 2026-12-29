@@ -16,7 +16,7 @@ and your PC and phone working together.
 <a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="56" alt="Donate to FluxDM"></a><br>
 <sub>FluxDM is free. Any amount helps, by card or Whish.</sub>
 
-<a href="https://github.com/SirMDigital/fluxdm-releases/blob/main/docs/ad/fluxdm-ad.mp4"><img src="docs/ad/fluxdm-ad.jpg" width="300" alt="Watch the FluxDM video (46 seconds)"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/SirMDigital/fluxdm-releases@main/docs/ad/fluxdm-ad.mp4"><img src="docs/ad/fluxdm-ad.jpg" width="300" alt="Watch the FluxDM video (46 seconds)"></a><br>
 <sub>&#9654; Watch the video (46 s) &middot; Music: <a href="https://inaudio.org/track/dance-baby-rnb">Dance Baby by Infraction</a></sub>
 
 <img src="docs/screenshots/pc-main.png" width="900" alt="FluxDM main window with downloads, game artwork and the details panel">
