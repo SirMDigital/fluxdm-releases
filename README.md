@@ -12,7 +12,9 @@ and your PC and phone working together.
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Donate](https://img.shields.io/badge/donate-%E2%99%A5-e9c98f)](DONATE.md)
+
+<a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="56" alt="Donate to FluxDM"></a><br>
+<sub>FluxDM is free. Any amount helps, by card or Whish.</sub>
 
 <img src="docs/screenshots/pc-main.png" width="900" alt="FluxDM main window with downloads, game artwork and the details panel">
 
@@ -131,7 +133,9 @@ What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an
 
 ## Support FluxDM
 
-FluxDM is free, and every feature stays free. If you'd like to help, you can [donate](DONATE.md) any amount by card or with Whish.
+FluxDM is free, and every feature stays free. If you'd like to help, you can donate any amount by card or with Whish.
+
+<a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="48" alt="Donate to FluxDM"></a>
 
 ## Credits
 

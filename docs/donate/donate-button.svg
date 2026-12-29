@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="64" viewBox="0 0 288 64" role="img" aria-label="Donate to FluxDM">
+  <rect width="288" height="64" rx="14" fill="#e9c98f"/>
+  <path transform="translate(22 17) scale(1.25)" d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#2a1c05"/>
+  <text x="66" y="40" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#2a1c05">Donate to FluxDM</text>
+</svg>
