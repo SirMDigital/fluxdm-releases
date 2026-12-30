@@ -39,6 +39,5 @@ Only on the **BNB Smart Chain (BEP20)** network.
 
 ## Good to know
 
-- A donation is a gift. It buys nothing extra: every feature is free for everybody. It isn't tax-deductible.
+- A donation is a gift. It buys nothing extra: every feature is free for everybody.
 - Only use the links, the codes and the address on this page. FluxDM never asks for money in a message.
-- Please don't send money if the law where you live, or sanctions, forbid it.
