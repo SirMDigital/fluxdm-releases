@@ -14,7 +14,7 @@ and your PC and phone working together.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 <a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="56" alt="Donate to FluxDM"></a><br>
-<sub>FluxDM is free. Any amount helps, by card or Whish.</sub>
+<sub>FluxDM is free. Any amount helps, by card, Whish or USDT.</sub>
 
 <a href="https://sirmdigital.github.io/fluxdm-releases/ad/"><img src="docs/ad/fluxdm-ad.jpg" width="300" alt="Watch the FluxDM video (46 seconds)"></a><br>
 <sub>&#9654; Watch the video (46 s) &middot; Music: <a href="https://inaudio.org/track/dance-baby-rnb">Dance Baby by Infraction</a></sub>
@@ -145,9 +145,17 @@ What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an
 
 ## Support FluxDM
 
-FluxDM is free, and every feature stays free. If you'd like to help, you can donate any amount by card or with Whish.
+FluxDM is free, and every feature stays free. If you'd like to help, you can donate any amount by card, with Whish or in USDT.
 
 <a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="48" alt="Donate to FluxDM"></a>
+
+**USDT**, only on the **BNB Smart Chain (BEP20)** network (there is a QR code on the [donate page](DONATE.md#3-usdt-crypto)):
+
+```
+0x7289D99694313f266b99412D3940e657aBEC4640
+```
+
+Send only USDT and choose that network: coins sent on another one can be lost.
 
 ## Credits
 
