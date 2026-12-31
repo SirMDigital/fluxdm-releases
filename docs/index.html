@@ -115,6 +115,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}footer spa
 .phw .mirror{left:-230px;top:560px;width:460px;height:978px}
 .gl{border-radius:24%;background:linear-gradient(135deg,#ffffff50,#ffffff0d 42%,#ffbe9628);box-shadow:inset 0 0 0 1.5px #ffffff66;transition:opacity 1s;opacity:0}
 
+.lit .shade,.lit .scene::after{display:none}
 #hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:#07090d}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#07090df5 0,#07090dd9 27%,#07090d00 52%),linear-gradient(0deg,#07090d,#07090d00 16%);pointer-events:none}
 #hero .txt{position:absolute;left:max(20px,calc(50% - 590px));top:50%;transform:translateY(-50%);width:min(500px,40vw)}
@@ -273,33 +274,68 @@ const rnd=(i,n)=>(Math.sin((i+3)*n)*43758.5453%1+1)%1;
 const txt=(e,v)=>{if(e.now!==v){e.now=v;e.textContent=v}};
 const mouse=[0,0];addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mouse[0]=e.clientX/innerWidth-.5;mouse[1]=e.clientY/innerHeight-.5}},{passive:true});
 
-/* What draws the lights. Lit hands all lines of a frame to the graphics chip in one go; Pen is the plain way for browsers without WebGL. */
-class Lit{
- constructor(){const e=this.e=document.createElement("canvas"),g=this.g=e.getContext("webgl",{antialias:false,depth:false,stencil:false,failIfMajorPerformanceCaveat:true});if(!g)return;
-  this.d=new Float32Array(Lit.Q*36);e.addEventListener("webglcontextlost",v=>{v.preventDefault();this.off=true});e.addEventListener("webglcontextrestored",()=>{this.init();this.off=false});this.init()}
- init(){const g=this.g,p=g.createProgram(),sh=(t,x)=>{const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(p,s)};
-  sh(g.VERTEX_SHADER,"attribute vec2 p;attribute vec3 k;attribute vec4 c;uniform vec2 s;varying vec3 K;varying vec4 C;void main(){K=k;C=c;gl_Position=vec4(p.x*s.x-1.,1.-p.y*s.y,0.,1.);}");
-  /* K: where in the line (from its middle) and half its width; a negative width is a round glow */
-  sh(g.FRAGMENT_SHADER,"precision highp float;varying vec3 K;varying vec4 C;void main(){float l=length(K.xy);if(K.z<0.){float t=l/-K.z,f=t<.4?mix(1.,.35,t/.4):mix(.35,0.,min(1.,(t-.4)/.6));gl_FragColor=C*f+step(.002,f*C.a)*(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/255.;}else gl_FragColor=C*clamp(K.z+.5-l,0.,min(1.,2.*K.z));}");
-  ["p","k","c"].forEach((n,i)=>g.bindAttribLocation(p,i,n));g.linkProgram(p);g.useProgram(p);this.s=g.getUniformLocation(p,"s");
-  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,this.d.byteLength,g.DYNAMIC_DRAW);const ix=new Uint16Array(Lit.Q*6);for(let i=0;i<Lit.Q;i++)ix.set([0,1,2,0,2,3].map(v=>v+i*4),i*6);
-  g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,ix,g.STATIC_DRAW);
-  [[2,0],[3,8],[4,20]].forEach(([n,o],i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,36,o)});g.enable(g.BLEND)}
- begin(w,h,q){const g=this.g;this.q=q;this.n=0;w=Math.round(w*q);h=Math.round(h*q);if(this.e.width!==w||this.e.height!==h){this.e.width=w;this.e.height=h}g.viewport(0,0,w,h);g.uniform2f(this.s,2/w,2/h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);this.over(false)}
- end(){const g=this.g;if(this.n){g.bufferSubData(g.ARRAY_BUFFER,0,this.d.subarray(0,this.n*36));g.drawElements(g.TRIANGLES,this.n*6,g.UNSIGNED_SHORT,0);this.n=0}}
- over(v){this.end();this.g.blendFunc(this.g.ONE,v?this.g.ONE_MINUS_SRC_ALPHA:this.g.ONE)}
+/* What draws a scene. Lit puts everything (lights, windows, reflections, faded edges) into one picture on the graphics chip;
+   Pen and normal page elements are the plain way for browsers without WebGL. */
+class List{
+ constructor(){this.d=new Float32Array(List.Q*36)}
+ begin(q){this.q=q;this.n=0;this.sw=[]}
+ over(v){this.sw.push([this.n,v])}
  v(o,x,y,u,v,w,c,a){const d=this.d;d[o]=x;d[o+1]=y;d[o+2]=u;d[o+3]=v;d[o+4]=w;d[o+5]=c[0]/255*a;d[o+6]=c[1]/255*a;d[o+7]=c[2]/255*a;d[o+8]=a}
- next(){if(this.n===Lit.Q)this.end();return 36*this.n++}
+ next(){return 36*(this.n<List.Q-1?this.n++:this.n)}
  line(p,q,w,c,a){const s=this.q,x=p[0]*s,y=p[1]*s,X=q[0]*s,Y=q[1]*s,l=Math.hypot(X-x,Y-y);if(l<.01)return;const h=w*s/2,e=h+1,i=-(Y-y)/l*e,j=(X-x)/l*e,o=this.next();a=Math.min(1,a);
   this.v(o,x+i,y+j,e,0,h,c,a);this.v(o+9,X+i,Y+j,e,0,h,c,a);this.v(o+18,X-i,Y-j,-e,0,h,c,a);this.v(o+27,x-i,y-j,-e,0,h,c,a)}
  round(p,r,w,c,a){const s=this.q,x=p[0]*s,y=p[1]*s,o=this.next();a=Math.min(1,a);this.v(o,x-r,y-r,-r,-r,w,c,a);this.v(o+9,x+r,y-r,r,-r,w,c,a);this.v(o+18,x+r,y+r,r,r,w,c,a);this.v(o+27,x-r,y+r,-r,r,w,c,a)}
  dot(p,r,c,a){r*=this.q;this.round(p,r+1,r,c,a)}
  glow(p,r,c,a){r*=this.q;this.round(p,r,-r,c,a)}
+ oval(x,y,X,Y,c,a){const s=this.q,o=this.next();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,j],n)=>this.v(o+9*n,(x+i*X)*s,(y+j*Y)*s,i*1e3,j*1e3,-1e3,c,a))}
  /* four corners; the light can fade from the first two to the last two */
  quad(P,c,a,b=a){const s=this.q,o=this.next();P.forEach((p,i)=>this.v(o+9*i,p[0]*s,p[1]*s,0,0,1,c,i<2?a:b))}
  face(P,c){this.quad(P,c,1);for(let i=0;i<4;i++)this.line(P[i],P[(i+1)%4],1/this.q,c,1)}
 }
-Lit.Q=4096;
+List.Q=4096;
+const BOX="#extension GL_OES_standard_derivatives:enable\nprecision highp float;varying vec2 L;uniform sampler2D a,b,r;uniform vec2 h;uniform float R;float box(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}float px(float v){return max(length(vec2(dFdx(v),dFdy(v))),1e-4);}float ed(float d,float w){return clamp(.5-d/w,0.,1.);}";
+const SHADE={
+ line:["attribute vec2 p;attribute vec3 k;attribute vec4 c;uniform vec2 s;varying vec3 K;varying vec4 C;void main(){K=k;C=c;gl_Position=vec4(p.x*s.x-1.,1.-p.y*s.y,0.,1.);}",
+ /* K: where in the line (from its middle) and half its width; a negative width is a round glow */
+ "precision highp float;varying vec3 K;varying vec4 C;void main(){float l=length(K.xy);if(K.z<0.){float t=l/-K.z,f=t<.4?mix(1.,.35,t/.4):mix(.35,0.,min(1.,(t-.4)/.6));gl_FragColor=C*f+step(.002,f*C.a)*(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/255.;}else gl_FragColor=C*clamp(K.z+.5-l,0.,min(1.,2.*K.z));}"],
+ /* the front of a device: two looks with a wipe between them, the phone's list, shine, light beam, edge */
+ face:["",BOX+`uniform float I,J,W,e,bm,gx,gw,T,lw;uniform vec3 rc;
+float gl(float u){return u<0.||u>1.?0.:u<.18?u/.18*.039:u<.51?mix(.039,.133,(u-.18)/.33):u<.545?mix(.133,.051,(u-.51)/.035):u<.82?mix(.051,.094,(u-.545)/.275):mix(.094,0.,(u-.82)/.18);}
+void main(){float d=box(L,h,R),w=px(d);vec2 i=h-I,t=(L+i)/(2.*i);vec3 bg=vec3(.027,.035,.051),c=texture2D(a,t,-.6).rgb;
+if(e<1.){float x=t.x-(e*1.18-.12*t.y);c=mix(texture2D(b,t,-.6).rgb,c,ed(x,px(x)));}
+if(T>-900.){vec2 q=L+h-vec2(20.5,118.);vec4 n=texture2D(r,vec2(q.x/419.,(q.y-107.-T)/419.),-.6);n*=step(0.,q.x)*step(q.x,419.)*step(0.,q.y)*step(q.y,640.)*step(107.+T,q.y)*step(q.y,526.+T);c=c*(1.-n.a)+n.rgb;}
+c=mix(bg,c,ed(box(L,i,J),w));c=mix(c,vec3(1.),gl(dot(L-vec2(gx-gw*.0455,0.),vec2(.9272,.3746))/gw+.5));
+if(e<1.){float k=abs((L.x+W*.5-(e*1.18-.06)*W+.1228*L.y)/220.);c=mix(c,vec3(1.),bm*(k<.08?mix(1.,.533,k/.08):mix(.533,0.,min(1.,(k-.08)/.42))));}
+c=mix(c,rc,1.-ed(d+lw,w));c=mix(c,vec3(.337,.357,.408),1.-ed(d+2.6,w));gl_FragColor=vec4(c,1.)*ed(d,w);}`],
+ body:["",BOX+"uniform vec4 c;void main(){float d=box(L,h,R);gl_FragColor=c*ed(d,px(d));}"],
+ mirror:["",BOX+"void main(){float d=box(L,h,R);vec2 t=(L+h)/(2.*h);gl_FragColor=vec4(texture2D(a,vec2(t.x,1.-t.y)).rgb,1.)*(.2*max(0.,1.-t.y/.45)*ed(d,px(d)));}"],
+ glass:["",BOX+"uniform vec4 c;void main(){float d=box(L,h,R),w=px(d),u=(L.x+L.y)/(4.*h.x)+.5;vec4 g=u<.42?mix(vec4(.314),vec4(.051),u/.42):mix(vec4(.051),vec4(.157,.117,.092,.157),(u-.42)/.58),l=vec4(.4*(1.-ed(d+1.5,w)));gl_FragColor=(l+g*(1.-l.a))*c.a*ed(d,w);}"],
+ pic:["",BOX+"uniform vec4 c;void main(){gl_FragColor=texture2D(a,(L+h)/(2.*h),-.5)*c;}"]};
+class Lit{
+ constructor(){const e=this.e=document.createElement("canvas"),g=this.g=e.getContext("webgl",{alpha:false,antialias:false,depth:false,stencil:false,failIfMajorPerformanceCaveat:true});if(!g)return;
+  this.A=new List;this.B=new List;this.ok=this.init();e.addEventListener("webglcontextlost",v=>{v.preventDefault();this.off=true});e.addEventListener("webglcontextrestored",()=>{this.off=!this.init()})}
+ init(){const g=this.g;if(!g.getExtension("OES_standard_derivatives"))return false;this.an=g.getExtension("EXT_texture_filter_anisotropic");this.P={};this.tex=new Map();
+  for(const n in SHADE){const p=g.createProgram(),U={},sh=(t,x)=>{const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);g.attachShader(p,s)};
+   sh(g.VERTEX_SHADER,SHADE[n][0]||"attribute vec4 p;attribute vec2 k;varying vec2 L;void main(){L=k;gl_Position=p;}");sh(g.FRAGMENT_SHADER,SHADE[n][1]);const li=n==="line";g.bindAttribLocation(p,li?0:3,"p");g.bindAttribLocation(p,li?1:4,"k");if(li)g.bindAttribLocation(p,2,"c");g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return false;
+   for(let i=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i--;){const a=g.getActiveUniform(p,i);U[a.name]=[g.getUniformLocation(p,a.name),a.type]}g.useProgram(p);["a","b","r"].forEach((k,i)=>U[k]&&g.uniform1i(U[k][0],i));this.P[n]={p,U}}
+  const at=(b,l)=>{let o=0;l.forEach(([i,n])=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,l.at(-1)[2],o);o+=n*4})};
+  this.lb=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,this.lb);g.bufferData(g.ARRAY_BUFFER,this.A.d.byteLength,g.DYNAMIC_DRAW);at(0,[[0,2],[1,3],[2,4,36]]);
+  this.sb=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,this.sb);g.bufferData(g.ARRAY_BUFFER,96,g.DYNAMIC_DRAW);at(0,[[3,4],[4,2,24]]);
+  const ix=new Uint16Array(List.Q*6);for(let i=0;i<List.Q;i++)for(let j=0;j<6;j++)ix[i*6+j]=i*4+[0,1,2,0,2,3][j];g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,ix,g.STATIC_DRAW);g.enable(g.BLEND);
+  this.none=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.none);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([7,9,13,255]));return true}
+ begin(w,h,q){const W=Math.round(w*q),H=Math.round(h*q);if(this.e.width!==W||this.e.height!==H){this.e.width=W;this.e.height=H}this.q=q;this.w=W;this.h=H;this.jobs=[];this.A.begin(q);this.B.begin(q)}
+ lines(l){const g=this.g;if(!l.n)return;g.useProgram(this.P.line.p);g.uniform2f(this.P.line.U.s[0],2/this.w,2/this.h);g.bindBuffer(g.ARRAY_BUFFER,this.lb);g.bufferSubData(g.ARRAY_BUFFER,0,l.d.subarray(0,l.n*36));
+  let at=0,v=false;const run=n=>{if(n>at){g.blendFunc(g.ONE,v?g.ONE_MINUS_SRC_ALPHA:g.ONE);g.drawElements(g.TRIANGLES,(n-at)*6,g.UNSIGNED_SHORT,at*12);at=n}};for(const[n,o]of l.sw){run(n);v=o}run(l.n)}
+ end(){const g=this.g;g.viewport(0,0,this.w,this.h);g.clearColor(7/255,9/255,13/255,1);g.clear(g.COLOR_BUFFER_BIT);this.fresh=0;this.lines(this.A);for(const j of this.jobs)j(this);this.lines(this.B)}
+ /* a picture, cropped to the shape it is shown in; at most one new one per frame */
+ pic(m,w,h,W,H){let t=this.tex.get(m);if(t)return t;if(!m.ready||this.fresh)return null;this.fresh=1;const g=this.g,c=document.createElement("canvas"),x=c.getContext("2d"),z=Math.max(w/m.naturalWidth,h/m.naturalHeight),a=w/z,b=h/z;c.width=W;c.height=H;x.imageSmoothingQuality="high";x.drawImage(m,(m.naturalWidth-a)/2,(m.naturalHeight-b)/2,a,b,0,0,W,H);
+  t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);if(this.an)g.texParameterf(g.TEXTURE_2D,this.an.TEXTURE_MAX_ANISOTROPY_EXT,4);this.tex.set(m,t);return t}
+ /* one flat sheet in the room. F: its middle and its three directions; [x,y,z]: where on it, h: half its size */
+ sheet(sc,n,F,x,y,z,h,u,cut=1){const g=this.g,{p,U}=this.P[n],[O,X,Y,N]=F,v=[],e=n==="pic"?0:12;for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const a=i*(h[0]+e),b=j<0?-h[1]-e:(2*cut-1)*(h[1]+e),q=[0,1,2].map(k=>O[k]+X[k]*(x+a)+Y[k]*(y+b)+N[k]*z);v.push(...sc.clip(...q),a,b)}
+  g.useProgram(p);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.bindBuffer(g.ARRAY_BUFFER,this.sb);g.bufferSubData(g.ARRAY_BUFFER,0,new Float32Array(v));u.h=h;
+  for(const k in u){const l=U[k],q=u[k];if("abr".includes(k)){g.activeTexture(g.TEXTURE0+"abr".indexOf(k));g.bindTexture(g.TEXTURE_2D,q||this.none);continue}if(!l)continue;l[1]===g.FLOAT?g.uniform1f(l[0],q):l[1]===g.FLOAT_VEC2?g.uniform2fv(l[0],q):l[1]===g.FLOAT_VEC3?g.uniform3fv(l[0],q):g.uniform4fv(l[0],q)}
+  g.activeTexture(g.TEXTURE0);g.drawElements(g.TRIANGLES,6,g.UNSIGNED_SHORT,0)}
+}
 class Pen{
  constructor(){this.e=document.createElement("canvas");this.g=this.e.getContext("2d")}
  begin(w,h,q){const g=this.g,W=Math.round(w*q),H=Math.round(h*q);if(this.e.width!==W||this.e.height!==H){this.e.width=W;this.e.height=H}g.setTransform(q,0,0,q,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,w,h);this.over(false)}
@@ -311,27 +347,30 @@ class Pen{
  quad(P,c,a,b=a){const g=this.g;let f=rgb(c,a);if(a!==b){f=g.createLinearGradient(0,P[0][1],0,P[2][1]);f.addColorStop(0,rgb(c,a));f.addColorStop(1,rgb(c,b))}g.fillStyle=f;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()}
  face(P,c){this.quad(P,c,1)}
 }
-/* only what is on screen owns a canvas; the others wait here */
-const spare=[];let lit=!/[?&]plain/.test(location.search);
-const pen=()=>{const p=spare.pop();if(p)return p;if(lit){const l=new Lit();if(l.g)return l;lit=false}return new Pen()};
+const lit=!/[?&]plain/.test(location.search)&&(()=>{const l=new Lit();if(l.g)l.g.getExtension("WEBGL_lose_context")?.loseContext();return!!l.ok})();document.documentElement.classList.toggle("lit",lit);
+/* how a sheet stands in the room: turned around the upright axis, or freely */
+const stand=(x,y,z,a=0,s=1)=>[[x,y,z],[s*Math.cos(a*R),0,-s*Math.sin(a*R)],[0,s,0],[s*Math.sin(a*R),0,s*Math.cos(a*R)]];
+const pics=l=>l.map(n=>{const m=new Image();m.src=`img/${n}`;m.decode().then(()=>m.ready=true,()=>{});return m});
 
+const EDGE=[[0,1],[.06,.8],[.14,.333],[.26,0]],LOW=[[.7,0],[.86,.333],[.95,.8],[1,1]];
 /* A 3D studio with a flying camera. The pages of the app are normal elements; the lights are drawn on two canvases with the same camera. */
 class Scene{
  constructor(el,o){el.scene=this;Object.assign(this,{el,t:0,on:false,rings:[],mx:0,my:0,c:[76,194,255],vis:0},o);
   this.w=document.createElement("div");this.w.className="world";el.append(this.w);
   this.dust=Array.from({length:70},(_,i)=>[-1700+3400*rnd(i,12.9),-1000+1600*rnd(i,78.2),-1500+2500*rnd(i,37.7),2+4*rnd(i,5.3),rnd(i,9.1)*6.28]);
-  new ResizeObserver(()=>{this.size();if(!this.on||this.calm())this.step(0)}).observe(el);
+  new ResizeObserver(()=>{this.size();if(this.on&&this.calm())this.step(0)}).observe(el);
   new IntersectionObserver(es=>{const v=es.at(-1).isIntersecting;if(v&&!this.on){this.on=true;this.take();this.last=performance.now();this.step(0);if(!this.calm())requestAnimationFrame(x=>this.loop(x))}else if(!v&&this.on){this.on=false;this.give()}},{rootMargin:"60px 0px"}).observe(el)}
  calm(){return still||this.slow}
- take(){if(this.A)return;this.A=pen();this.el.prepend(this.A.e);if(this.flat)this.B=this.A;else{this.B=pen();this.w.after(this.B.e)}}
- give(){for(const p of new Set([this.A,this.B]))if(p){p.e.remove();spare.push(p)}this.A=this.B=null}
+ take(){clearTimeout(this.idle);if(this.A)return;if(lit){const l=this.lit=new Lit();this.A=l.A;this.B=this.flat?l.A:l.B;this.el.prepend(l.e);return}this.A=new Pen();this.el.prepend(this.A.e);if(this.flat)this.B=this.A;else{this.B=new Pen();this.w.after(this.B.e)}}
+ /* out of sight: free the picture's memory */
+ give(){if(this.lit)this.idle=setTimeout(()=>{this.lit.e.width=this.lit.e.height=1},4000)}
  size(){const W=this.W=this.el.clientWidth,H=this.H=this.el.clientHeight;
   const[f,x,y]=this.lens(W,H);this.f=f;this.cx=x;this.cy=y;this.el.style.perspective=f+"px";this.el.style.perspectiveOrigin=`${x}px ${y}px`;this.w.style.left=x+"px";this.w.style.top=y+"px"}
  /* very fast screens draw every second picture: 60 to 80 a second is smooth, and it halves the work */
  loop(n){if(!this.on||this.calm())return;const ms=n-this.last;if(ms>9.4){this.last=n;this.step(Math.max(0,Math.min(50,ms))/1000);this.watch(ms)}requestAnimationFrame(x=>this.loop(x))}
  /* a device that can't keep up gets softer lights first, and a still picture only if that isn't enough */
  watch(ms){if(ms>400||document.hidden||this.clock<1.5){this.n=this.sum=0;return}this.sum=(this.sum||0)+ms;this.n=(this.n||0)+1;if(this.sum<1500)return;const a=this.sum/this.n;this.n=this.sum=0;
-  if(a<24||(this.late=(this.late||0)+1)<2&&a<45){if(a<24)this.late=0;return}this.late=0;if(Scene.q>.75)Scene.q=Math.max(.75,Scene.q*.7);else if(a>60){this.slow=true;this.step(0)}}
+  if(a<24||(this.late=(this.late||0)+1)<2&&a<45){if(a<24)this.late=0;return}this.late=0;const low=lit?1:.75;if(Scene.q>low)Scene.q=Math.max(low,Scene.q*.7);else if(a>60){this.slow=true;this.step(0)}}
  /* smooth closed flight through the camera points */
  pose(t){const K=this.keys,n=K.length,u=(t/this.every)%n,i=Math.floor(u),k=u-i,p=j=>K[(j+n)%n];return p(0).map((_,c)=>{const a=p(i-1)[c],b=p(i)[c],d=p(i+1)[c],e=p(i+2)[c];return b+.5*k*(d-a+k*(2*a-5*b+4*d-e+k*(3*(b-d)+e-a)))})}
  step(dt){if(!this.f)return;this.t+=this.hold?0:dt;this.clock=(this.clock||0)+dt;this.mx+=(mouse[0]-this.mx)*.05;this.my+=(mouse[1]-this.my)*.05;
@@ -341,10 +380,15 @@ class Scene{
   this.cam=[y,p,d,tx,ty,tz,r];
   this.w.style.transform=`translateZ(${this.f-d}px) rotateZ(${r}deg) rotateX(${-p}deg) rotateY(${-y}deg) translate3d(${-tx}px,${-ty}px,${-tz}px)`;
   this.m=[Math.cos(y*R),Math.sin(y*R),Math.cos(p*R),Math.sin(p*R),Math.cos(r*R),Math.sin(r*R)];
-  const A=this.A,B=this.B;if(!A||A.off||B.off)return;A.begin(this.W,this.H,Scene.q);if(B!==A)B.begin(this.W,this.H,Scene.q);this.draw(this.clock,dt);A.end();if(B!==A)B.end()}
+  const A=this.A,B=this.B,l=this.lit;if(!A||l&&l.off)return;if(l){l.begin(this.W,this.H,Scene.q);if(B!==A)B.over(true)}else{A.begin(this.W,this.H,Scene.q);if(B!==A)B.begin(this.W,this.H,Scene.q)}
+  this.draw(this.clock,dt);if(l){this.veil(B);l.end()}}
  at(x,y,z){const[cy,sy,cp,sp,cr,sr]=this.m,C=this.cam;x-=C[3];y-=C[4];z-=C[5];const a=x*cy-z*sy,b=x*sy+z*cy,e=y*cp+b*sp,h=-y*sp+b*cp,g=C[2]-h;if(g<90)return null;const k=this.f/g;return[this.cx+(a*cr-e*sr)*k,this.cy+(a*sr+e*cr)*k,k]}
  line(g,p,q,w,c,a){if(p&&q&&a>=.01)g.line(p,q,w,c,a)}
  glow(g,p,r,c,a){if(p&&a>=.01)g.glow(p,r,c,a)}
+ /* the same place for the graphics chip: x, y, 0, distance */
+ clip(x,y,z){const[cy,sy,cp,sp,cr,sr]=this.m,C=this.cam,f=this.f;x-=C[3];y-=C[4];z-=C[5];const a=x*cy-z*sy,b=x*sy+z*cy,e=y*cp+b*sp,g=C[2]+y*sp-b*cp;return[2*(this.cx*g+(a*cr-e*sr)*f)/this.W-g,g-2*(this.cy*g+(a*sr+e*cr)*f)/this.H,0,g]}
+ /* the edges fade into the page */
+ veil(B){const W=this.W,H=this.H,c=[7,9,13];B.over(true);const run=(s,side)=>s.forEach(([k,a],i)=>{if(!i)return;const[j,b]=s[i-1];side?B.quad([[W*j,0],[W*j,H],[W*k,H],[W*k,0]],c,b,a):B.quad([[0,H*j],[W,H*j],[W,H*k],[0,H*k]],c,b,a)});for(const v of this.fade||[EDGE,EDGE.map(([k,a])=>[1-k,a]).reverse()])run(v,v.side)}
  ring(x=0,z=0){this.rings.push([this.clock||0,x,z])}
  /* everything around the app */
  studio(t,FL,{lanes=1,bars=1,ribbons=1,rx=1050,rz=950,ry=520}={}){const g=this.A,c=this.c,wh=mix(c,WH,.6);
@@ -356,9 +400,17 @@ class Scene{
   if(ribbons)[[0,1,.62,1],[2.3,1,.5,.85],[4.4,-1,.45,.75]].forEach(([p0,dir,sp,am],n)=>{const head=p0+dir*t*sp;for(let l=0;l<5;l++){const off=(l-2)*18;let prev=null;for(let j=0;j<=34;j++){const k=j/34,a=head-dir*1.8*(1-k),z=(rz+off)*Math.sin(a),p=this.at((rx+off)*Math.cos(a),60+ry*Math.sin(a+n)*.8+off*Math.sin(a*1.7+l*.4+n),z);if(prev&&p){const h=z<20?this.A:this.B,f=k*k*(1-cl((k-.94)/.06))*am*(l===2?.85:.32)*(z<20?1:.6);if(l===2)this.line(h,prev,p,30*p[2],c,f*.16);this.line(h,prev,p,Math.max(.8,3*p[2]),mix(c,WH,.3+.5*k),f)}prev=p}}});
   for(const[x,y,z,r,f]of this.dust){const p=this.at(x+20*Math.sin(t*.5+f),y-(t*16+f*90)%400,z);if(!p)continue;(z>200?this.B:g).dot(p,cl(r*p[2],.6,3.2),wh,.18+.3*(.5+.5*Math.sin(t*1.4+f)))}}
 }
-Scene.q=DPR(); /* how fine the lights are, for every scene */
-/* a device with thickness, light edge and mirror image; show(i) wipes to another look */
-const device=(sc,cls,list,z)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=[14,10,6,2].map(k=>`<canvas class="lay" style="transform:translateZ(${-k*(cls==="phw"?1.7:1)}px)"></canvas>`).join("")+`<div class="face" style="transform:translateZ(1px)">${list.map((n,i)=>`<img src="img/${n[0]}.webp" alt="${i?"":"FluxDM"}" decoding="async">`).join("")}<div class="gloss"></div><div class="beam"></div></div><canvas class="lay rim" style="transform:translateZ(1.6px)"></canvas><canvas class="mirror"></canvas>`;sc.w.append(d);
+Scene.q=lit?Math.min(devicePixelRatio||1,small.matches?2:1.5):DPR(); /* how fine the lights are, for every scene */
+/* a device with thickness, light edge and mirror image, drawn in the scene's picture */
+const sheets=(sc,cls,list)=>{const ph=cls==="phw",h=ph?[230,489]:[800,475],R=ph?56:30,im=pics(list.map(n=>n[0]+".webp")),big=ph?(mob?[512,1024]:[1024,2048]):[2048,1024],iw=ph?[440,958]:[1594,944];let cur=0,old=0,k=1,F=stand(0,0,0,0),gx=0;
+ const o={rows:null,T:-999,flip:true,put(...a){F=stand(...a)},show(i){if(i===cur)return;old=cur;cur=i;k=sc.calm()?1:0},get cur(){return cur},
+ step(dt,yaw){if(k<1)k=Math.min(1,k+dt/.85);gx=-yaw*(ph?14.9:52.6);sc.lit.jobs.push(l=>{const t=m=>l.pic(m,...iw,...big),a=t(im[cur]),b=k<1?t(im[old]):null;if(a)im.find(m=>!l.tex.has(m)&&t(m));const e=ss(k),m=k>.5||!b?a:b;
+  if(o.flip&&m)l.sheet(sc,"mirror",F,0,ph?1049:1210,0,h,{a:m,R},.5);
+  [14,10,6,2].forEach((z,i)=>l.sheet(sc,"body",F,0,0,-z*(ph?1.7:1),h,{R,c:i?[.106,.118,.145,1]:[.188,.204,.235,1]}));
+  l.sheet(sc,"face",F,0,0,1,h,{a:a||b,b:b||a,r:o.rows&&l.pic(o.rows,419,419,mob?512:1024,mob?512:1024),R,I:ph?10:3,J:ph?46:28,W:ph?452:1594,e,bm:k<1?Math.sin(Math.PI*k)*.9:0,gx,gw:ph?202:550,T:o.rows&&l.tex.has(o.rows)?o.T:-999,lw:ph?11:5,rc:ph?[.027,.035,.051]:[.071,.078,.106]})})}};return o};
+/* the same from page elements, for browsers without WebGL: a device with thickness, light edge and mirror image; show(i) wipes to another look */
+const place=([x,y,z,a=0,s=1])=>`translate3d(${x}px,${y}px,${z}px) rotateY(${a}deg) scale(${s})`;
+const device=(sc,cls,list,z)=>{if(lit)return sheets(sc,cls,list);const d=document.createElement("div");d.className=cls;d.innerHTML=[14,10,6,2].map(k=>`<canvas class="lay" style="transform:translateZ(${-k*(cls==="phw"?1.7:1)}px)"></canvas>`).join("")+`<div class="face" style="transform:translateZ(1px)">${list.map((n,i)=>`<img src="img/${n[0]}.webp" alt="${i?"":"FluxDM"}" decoding="async">`).join("")}<div class="gloss"></div><div class="beam"></div></div><canvas class="lay rim" style="transform:translateZ(1.6px)"></canvas><canvas class="mirror"></canvas>`;sc.w.append(d);
  /* the outlines are pictures with an empty margin: browsers draw those smooth at any angle */
  const phone=cls==="phw",[bw,bh,br]=phone?[460,978,56]:[1600,950,30];d.querySelectorAll(".lay").forEach((c,i)=>{const q=.8;c.width=(bw+24)*q;c.height=(bh+24)*q;const g=c.getContext("2d");g.scale(q,q);const box=(o,r)=>{g.beginPath();g.roundRect(12+o,12+o,bw-2*o,bh-2*o,r)};
   if(!c.classList.contains("rim")){box(0,br);g.fillStyle=i?"#1b1e25":"#30343c";g.fill();return}
@@ -368,21 +420,25 @@ const device=(sc,cls,list,z)=>{const d=document.createElement("div");d.className
  const M=.7,mw=mir.width=bw*M,mh=mir.height=bh*M,mg=mir.getContext("2d"),shine=i=>{const m=im[i];if(seen===i||!m.complete||!m.naturalWidth)return;seen=i;const z=Math.max(mw/m.naturalWidth,mh/m.naturalHeight),w=m.naturalWidth*z,h=m.naturalHeight*z;mg.globalCompositeOperation="source-over";mg.clearRect(0,0,mw,mh);mg.beginPath();mg.roundRect(0,0,mw,mh,br*M);mg.fillStyle="#000";mg.fill();mg.globalCompositeOperation="source-in";mg.imageSmoothingQuality="high";mg.drawImage(m,(mw-w)/2,(mh-h)/2,w,h);mg.globalCompositeOperation="destination-in";const G=mg.createLinearGradient(0,mh*.55,0,mh);G.addColorStop(0,"#0000");G.addColorStop(1,"#000");mg.fillStyle=G;mg.fillRect(0,0,mw,mh)};
  im.forEach((m,i)=>m.addEventListener("load",()=>{if(i===cur)shine(i)}));
  const paint=()=>{const e=ss(k);im.forEach((m,i)=>{const v=i===cur||(k<1&&i===old);m.style.visibility=v?"":"hidden";m.style.zIndex=i===cur?2:1;m.style.clipPath=i===cur&&k<1?`polygon(0 0,${e*118}% 0,${e*118-12}% 100%,0 100%)`:"none"});shine(k>.5?cur:old);beam.style.opacity=k<1?Math.sin(Math.PI*k)*.9:0;beam.style.left=e*118-6+"%"};paint();
- return{d,show(i){if(i===cur)return;old=cur;cur=i;k=sc.calm()?1:0;paint()},step(dt,yaw){if(k<1){k=Math.min(1,k+dt/.85);paint()}gloss.style.transform=`translateX(${-yaw*(phone?14.9:52.6)}px) rotate(22deg)`},get cur(){return cur}}};
+ return{d,put(...a){d.style.transform=place(a)},show(i){if(i===cur)return;old=cur;cur=i;k=sc.calm()?1:0;paint()},step(dt,yaw){if(k<1){k=Math.min(1,k+dt/.85);paint()}gloss.style.transform=`translateX(${-yaw*(phone?14.9:52.6)}px) rotate(22deg)`},get cur(){return cur}}};
 
 /* first screen */
+const fall=(a,...s)=>Object.assign(s,{side:a});
 const PC=[["original","Original","#4cc2ff",[60,150,215]],["neon","Neon","#ff5fc4",[214,54,150]],["daylight","Daylight","#8fd0ee",[150,190,215]],["forest","Forest","#5eead4",[24,160,120]],["heat","Full heat","#e9c08a",[190,130,55]],["aurora","Aurora","#a78bfa",[120,90,230]],["crystal","Crystal","#ffb38a",[215,95,130]]];
 const PH=[["ph-violet","Violet","#a78bfa",[120,90,230]],["ph-neon","Neon","#ff5fc4",[214,54,150]],["ph-forest","Forest","#5eead4",[24,160,120]],["ph-heat","Full heat","#e9c08a",[70,100,190]]];
 const mob=small.matches,LK=mob?PH:PC;small.addEventListener("change",()=>location.reload());
-const hero=new Scene($("stage"),{intro:1,lift:1,every:4.2,c:LK[0][3].slice(),
+const hero=new Scene($("stage"),{fade:mob?[fall(0,[0,1],[.38,.878],[.54,0]),fall(0,[.8,0],[1,1]),LOW]:[fall(1,[0,.961],[.27,.851],[.52,0]),fall(0,[.84,0],[1,1]),LOW],intro:1,lift:1,every:4.2,c:LK[0][3].slice(),
  lens:(W,H)=>mob?[H*.86,W/2,H*.705]:[Math.min(W*.68,H*1.42),W*.725,H*.48],
  keys:mob?[[-26,6,2300,0,20,0,-1.5],[-6,2,2050,0,0,0,0],[22,7,2200,0,10,0,1.4],[34,12,2450,0,30,0,2],[8,4,1950,0,-40,0,0],[-16,14,2350,0,20,0,-1]]
  :[[-26,7,2350,0,70,0,-1.4],[-9,3,2080,-20,30,0,-.4],[17,5,2250,40,60,0,1.1],[35,9,1980,150,0,0,2.2],[15,17,2550,0,90,0,.8],[-12,4,1960,-60,10,0,-.8],[-34,10,2200,-60,50,0,-2]],
- draw(t,dt){const n=dev.cur,to=LK[n][3];this.c=mix(this.c,to,cl(dt*2.6));this.studio(t,mob?525:600,mob?{rx:560,rz:560,ry:420,bars:0}:{});dev.step(dt,this.cam[0]);dev.d.style.transform=`translateY(${10*Math.sin(t*.9)}px)`;
+ draw(t,dt){const n=dev.cur,to=LK[n][3];this.c=mix(this.c,to,cl(dt*2.6));this.studio(t,mob?525:600,mob?{rx:560,rz:560,ry:420,bars:0}:{});const T=lit&&tiles.map(d=>this.tile(d,t));if(lit)this.lit.jobs.push(l=>tiles.forEach((d,i)=>d.z<0&&T[i](l)));dev.step(dt,this.cam[0]);dev.put(0,10*Math.sin(t*.9),0);if(lit)this.lit.jobs.push(l=>tiles.forEach((d,i)=>d.z<0||T[i](l)));else
   tiles.forEach((d,i)=>{d.e.style.opacity=LK[n][0]==="crystal"?.9:.28;d.e.style.transform=`translate3d(${d.x+30*Math.sin(t*d.s+i)}px,${d.y+34*Math.sin(t*d.s*.7+i*2)}px,${d.z}px) rotateZ(${d.r}deg) rotateY(${d.r+40*Math.sin(t*d.s*.8+i)}deg) rotateX(${24*Math.sin(t*.6+i*2)}deg)`});
   if(!this.hold){wait-=dt;if(wait<0)go((n+1)%LK.length)}}});
+ /* one of the glass tiles around the window */
+hero.tile=(d,t)=>l=>{const r=d.r*R,b=(d.r+40*Math.sin(t*d.s*.8+d.i))*R,c=24*Math.sin(t*.6+d.i*2)*R,[cr,sr,cb,sb,cc,sc]=[r,b,c].flatMap(a=>[Math.cos(a),Math.sin(a)]),h=d.w/2;d.o=L(d.o??.28,LK[dev.cur][0]==="crystal"?.9:.28,.05);
+ l.sheet(hero,"glass",[[d.x+30*Math.sin(t*d.s+d.i),d.y+34*Math.sin(t*d.s*.7+d.i*2),d.z],[cb*cr,cb*sr,-sb],[sc*sb*cr-cc*sr,sc*sb*sr+cc*cr,sc*cb],[0,0,0]],0,0,0,[h,h],{R:d.w*.24,c:[0,0,0,d.o]})};
 const dev=device(hero,mob?"phw":"pcw",LK);
-const tiles=mob?[]:Array.from({length:9},(_,i)=>{const w=80+150*rnd(i,4.1),e=document.createElement("div");e.className="gl";e.style.cssText=`left:${-w/2}px;top:${-w/2}px;width:${w}px;height:${w}px`;hero.w.append(e);return{e,x:(i%2?1:-1)*(700+420*rnd(i,7.7)),y:-420+900*rnd(i,3.3),z:-380+800*rnd(i,9.2),r:rnd(i,2.2)*50-25,s:.4+.6*rnd(i,8.8)}});
+const tiles=mob?[]:Array.from({length:9},(_,i)=>{const w=80+150*rnd(i,4.1),e=document.createElement("div");e.className="gl";e.style.cssText=`left:${-w/2}px;top:${-w/2}px;width:${w}px;height:${w}px`;if(!lit)hero.w.append(e);return{e,i,w,x:(i%2?1:-1)*(700+420*rnd(i,7.7)),y:-420+900*rnd(i,3.3),z:-380+800*rnd(i,9.2),r:rnd(i,2.2)*50-25,s:.4+.6*rnd(i,8.8)}});
 let wait=4.6;const dots=LK.map(([,n,c],i)=>{const b=document.createElement("button");b.style.setProperty("--c",c);b.setAttribute("aria-label",n+" look");b.onclick=()=>{go(i);wait=8;if(hero.calm())hero.step(.02)};$("dots").append(b);return b});
 const mark=i=>{dots.forEach((d,j)=>d.setAttribute("aria-pressed",i===j));$("name").textContent=LK[i][1];document.documentElement.style.setProperty("--a",LK[i][2])};
 const go=i=>{dev.show(i);hero.ring();wait=3.6;mark(i);if(hero.calm())hero.c=LK[i][3].slice()};mark(0);
@@ -410,14 +466,14 @@ new Scene($("cube"),{flat:1,every:5,spin:13,c:[60,160,225],lens:(W,H)=>mob?[W*1.
 
 /* PC and phone: a file is picked on the PC, flies over while its bar fills, and becomes a row on the phone */
 const AT=mob?{pc:[-40,-430,-160,6,.84],ph:[120,270,300,-8,1]}:{pc:[-250,-10,-140,9,1],ph:[790,40,260,-14,1]};
-const place=([x,y,z,a,s])=>`translate3d(${x}px,${y}px,${z}px) rotateY(${a}deg) scale(${s})`,spot=([x,y,z,a,s],u,v,w)=>[x+s*(u*Math.cos(a*R)+w*Math.sin(a*R)),y+s*v,z+s*(w*Math.cos(a*R)-u*Math.sin(a*R))];
+const spot=([x,y,z,a,s],u,v,w)=>[x+s*(u*Math.cos(a*R)+w*Math.sin(a*R)),y+s*v,z+s*(w*Math.cos(a*R)-u*Math.sin(a*R))];
 const say=["Pick a file on your PC.","It flies to your phone.","And it's there."];
 const duo=new Scene($("both"),{every:6,c:[110,95,225],lens:(W,H)=>mob?[W*2.25,W*.5,H*.64]:[Math.min(W*.8,H*1.5),W*.5,H*.585],
  keys:mob?[[-10,4,2500,0,0,0,-.6],[6,2,2420,0,0,0,.4],[12,5,2520,0,0,0,.8],[-2,7,2560,0,0,0,0]]:[[-15,6,2560,190,30,0,-1],[-3,3,2400,190,20,0,-.2],[13,6,2480,210,30,0,1],[6,11,2620,190,50,0,.4]],
  draw(t,dt){const u=this.calm()?6.4:t%9.6,on=(a,b)=>ss(cl((u-a)/(b-a))),end=on(8.9,9.5);
   this.c=mix(this.c,u>5&&u<9?[30,165,125]:[110,95,225],cl(dt*2));this.studio(t,mob?800:560,{rx:1350,rz:1050,ribbons:!mob});pc.step(dt,this.cam[0]);ph.step(dt,this.cam[0]);
   const lift=on(1.15,1.8),fly=on(1.7,4.7),land=on(4.6,5.15),hit=u>5.05?Math.exp(-(u-5.05)*5)*Math.sin((u-5.05)*16):0;
-  const P=AT.ph.slice();P[1]+=6*Math.sin(t);P[2]-=26*hit;pc.d.style.transform=place(AT.pc);ph.d.style.transform=place(P);
+  const P=AT.ph.slice();P[1]+=6*Math.sin(t);P[2]-=26*hit;pc.put(...AT.pc);ph.put(...P);
   const a=spot(AT.pc,-330,-46,4+190*lift),b=spot(P,0,-312,6+230*(1-land)),up=Math.sin(Math.PI*fly);
   const x=L(a[0],b[0],fly),y=L(a[1],b[1],fly)-(mob?0:70)*up,z=L(a[2],b[2],fly)+110*up;
   chip.style.opacity=u<9?cl((u-1)/.15):1-end;
@@ -425,30 +481,33 @@ const duo=new Scene($("both"),{every:6,c:[110,95,225],lens:(W,H)=>mob?[W*2.25,W*
   chs[0].style.opacity=lift*(1-land);chs[1].style.opacity=cl(lift*(1-land)+.75*Math.max(0,hit));
   const k=cl((u-1.9)/2.9),done=u>5.05;$("cb").style.transform=`scaleX(${k})`;$("cbar").style.opacity=u<1.8?0:done?1-cl((u-5.6)/.4):1;txt($("ct"),u<1.8?"On your PC":done?"Received from your PC":"Sending  "+Math.round(k*100)+"%");
   /* the phone's list makes room */
-  $("rows").style.transform=`translateY(${-107*(1-on(3.5,4.4))-107*end}px)`;
+  const T=-107*(1-on(3.5,4.4))-107*end;if(lit)ph.T=T;else $("rows").style.transform=`translateY(${T}px)`;
   /* the mouse picks the file */
   const m=on(0,.8),pr=u>.85&&u<1.15?.82:1;cur2.style.opacity=(cl(u/.25)*(1-cl((u-1.5)/.3)));cur2.style.transform=`translate3d(${L(120,-250,m)}px,${L(260,-40,m)}px,${8+190*lift}px) scale(${pr})`;
   $("pick").style.opacity=u>.9&&u<9?.9*(1-on(4.7,5.4)):0;
   if(done&&!this.hit){this.hit=1;this.ring(P[0],P[2])}if(u<5)this.hit=0;
   const i=u<1.75?0:u<5.05?1:2;if(i!==this.say){this.say=i;[...$("say").children].forEach((e,j)=>e.className=j===i?"on":"")}}});
 $("say").innerHTML=say.map(x=>`<span>${x}</span>`).join("");
-const pc=device(duo,"pcw",[PC[5]]),ph=device(duo,"phw",[["ph-empty"]]);if(mob)pc.d.querySelector(".mirror").remove();
-ph.d.querySelector(".face").insertAdjacentHTML("beforeend",'<div class="list"><div id="rows"></div></div>');
-pc.d.insertAdjacentHTML("beforeend",'<div id="pick"></div><svg id="cur" viewBox="0 0 14 20"><path d="M0 0V17L4 13.2 6.7 19.4 9.3 18.2 6.6 12.3H12Z" fill="#fff" stroke="#111"/></svg>');const cur2=$("cur");
+const pc=device(duo,"pcw",[PC[5]]),ph=device(duo,"phw",[["ph-empty"]]);if(lit){pc.flip=!mob;ph.rows=pics(["ph-rows.webp"])[0]}else{if(mob)pc.d.querySelector(".mirror").remove();
+ph.d.querySelector(".face").insertAdjacentHTML("beforeend",'<div class="list"><div id="rows"></div></div>')}
+/* what lies on the window: the mark and the mouse */
+const pt=lit?duo.w.appendChild(document.createElement("div")):pc.d;pt.style.transform=place(AT.pc);
+pt.insertAdjacentHTML("beforeend",'<div id="pick"></div><svg id="cur" viewBox="0 0 14 20"><path d="M0 0V17L4 13.2 6.7 19.4 9.3 18.2 6.6 12.3H12Z" fill="#fff" stroke="#111"/></svg>');const cur2=$("cur");
 const chip=$("chip"),chs=chip.querySelectorAll("s");duo.w.append(chip);
 
 /* the download part: light flows into the icon */
-const ico=new Scene($("get"),{every:5,c:[225,120,50],lens:W=>[mob?620:900,W/2,mob?205:245],keys:[[-30,8,1500,0,0,0,-1],[0,4,1380,0,0,0,0],[30,10,1480,0,0,0,1],[0,16,1560,0,0,0,0]],
- draw(t,dt){const g=this.A;this.glow(g,[this.cx,this.cy],mob?260:430,this.c,.5);
+const ico=new Scene($("get"),{fade:[[[0,1],[.03,.8],[.08,.333],[.15,0]],LOW],every:5,c:[225,120,50],lens:W=>[mob?620:900,W/2,mob?205:245],keys:[[-30,8,1500,0,0,0,-1],[0,4,1380,0,0,0,0],[30,10,1480,0,0,0,1],[0,16,1560,0,0,0,0]],
+ draw(t,dt){const g=this.A;if(lit)g.oval(this.W/2,this.H*.62,this.W*.75,this.H*.38,[38,17,2],1);this.glow(g,[this.cx,this.cy],mob?260:430,this.c,.5);
   if(t-(this.r||-9)>2.6){this.r=t;this.ring()}
   this.rings=this.rings.filter(r=>t-r[0]<2.4);for(const[b]of this.rings){const k=(t-b)/2.4,ra=170+(mob?330:620)*out(k),a=(1-k)**1.6;let pr=null;for(let j=0;j<=64;j++){const e=j/64*TAU,p=this.at(ra*Math.cos(e),215,ra*Math.sin(e));if(pr&&p){const h=Math.sin(e)>.1&&ra<260?this.B:g;this.line(h,pr,p,14*p[2],this.c,a*.25);this.line(h,pr,p,2.6*p[2],[255,220,180],a*.8)}pr=p}}
   for(let i=0;i<26;i++){const e=i/26*TAU,P=k=>{const q=1-k;return this.at(Math.cos(e)*(24+640*q*q),L(-60,-430,q),Math.sin(e)*(24+640*q*q)-20)};let pr=null;for(let j=0;j<=8;j++){const p=P(j/8);this.line(g,pr,p,1,this.c,.05+.16*j/8);pr=p}const h=(t*(.32+.12*rnd(i,3.3))+rnd(i,8.1))%1,q=P(h),v=P(Math.max(0,h-.09));this.line(g,v,q,2.6,[255,225,185],Math.sin(Math.PI*Math.min(1,h*1.05)));}
   for(const[x,y,z,r,f]of this.dust){const p=this.at(x*.55,y*.4+40,z*.4);if(p)g.dot(p,cl(r*p[2],.6,2.4),[255,190,130],.12+.3*(.5+.5*Math.sin(t*1.5+f)))}
-  icon.style.transform=`translateY(${8*Math.sin(t*1.3)}px) rotateY(${14*Math.sin(t*.7)}deg)`}});
-const icon=document.createElement("div");icon.className="ico";icon.innerHTML=Array.from({length:11},(_,k)=>(k<10?"<canvas width=310 height=310":`<img src="img/icon.png" alt=""`)+` style="transform:translateZ(${-40+4*k}px)">`+(k<10?"</canvas>":"")).join("");
+  if(lit){const F=stand(0,8*Math.sin(t*1.3),0,14*Math.sin(t*.7));this.lit.jobs.push(l=>{const a=l.pic(im,310,310,1024,1024);if(a)for(let k=0;k<11;k++){const q=k<10?.45:1;l.sheet(this,"pic",F,0,0,-40+4*k,[155,155],{a,c:[q,q,q,1]})}})}
+  else icon.style.transform=`translateY(${8*Math.sin(t*1.3)}px) rotateY(${14*Math.sin(t*.7)}deg)`}});
+const im=lit&&pics(["icon.png"])[0],icon=document.createElement("div");icon.className="ico";if(!lit){icon.innerHTML=Array.from({length:11},(_,k)=>(k<10?"<canvas width=310 height=310":`<img src="img/icon.png" alt=""`)+` style="transform:translateZ(${-40+4*k}px)">`+(k<10?"</canvas>":"")).join("");
 /* the thick edge: the icon once, darkened */
 {const m=icon.querySelector("img"),f=()=>{if(m.dataset.ok)return;m.dataset.ok=1;const Z=465;icon.querySelectorAll("canvas").forEach(c=>{c.width=c.height=Z;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(m,0,0,Z,Z);g.globalCompositeOperation="source-atop";g.fillStyle="#0000008c";g.fillRect(0,0,Z,Z)})};m.complete&&m.naturalWidth?f():m.addEventListener("load",f)}
-ico.w.append(icon);
+ico.w.append(icon)}
 
 /* cards lean toward the pointer */
 document.querySelectorAll(".tilt").forEach(e=>{const h=e.parentElement;let x=0,y=0,on=false,t0=0;const f=t=>{if(!on)return;const a=t/1000;x+=(mouse[0]-x)*.07;y+=(mouse[1]-y)*.07;e.style.transform=`rotateY(${x*18+4*Math.sin(a*.7)}deg) rotateX(${-y*12+4+2*Math.sin(a*.9)}deg)`;requestAnimationFrame(f)};if(!still)new IntersectionObserver(q=>{const v=q.at(-1).isIntersecting;if(v&&!on){on=true;requestAnimationFrame(f)}else if(!v)on=false}).observe(h)});
