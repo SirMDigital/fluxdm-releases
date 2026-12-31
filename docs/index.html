@@ -162,6 +162,13 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}footer spa
 .who img{border-radius:50%;box-shadow:0 0 0 3px #ffffff30}
 .who h2{font-size:clamp(28px,3vw,40px)}.who p{color:#e6e3ea;margin-top:8px}.who .two{margin-left:auto}
 .who .btn{background:#a9f5ef;color:#08131a}.who .btn+.btn{background:#ff9a62}
+nav .don{display:flex;align-items:center;gap:7px}.don svg{width:16px;height:16px;color:#e9c98f;transition:transform .25s}.don:hover svg{transform:scale(1.2)}
+.hrt{flex:none;width:44px;height:44px}.fl{clip-path:inset(0);animation:fill 1.8s .25s cubic-bezier(.45,0,.3,1) backwards}
+@keyframes fill{from{clip-path:inset(100% 0 0)}}
+.thx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}.thx.on{grid-template-rows:1fr}
+.thx>div{overflow:hidden}.thx>div>div{display:flex;align-items:center;gap:18px;margin-top:18px;padding:20px 26px;border-radius:20px;background:#e9c98f14}
+.thx b{display:block;font-weight:600;font-size:18px;color:var(--ink)}.thx p{font-size:16px}.thx .btn{margin-left:auto;min-height:48px;background:#e9c98f;color:#2a1c05;flex:none}.thx .btn:hover{background:#f3d9a8}
+#free.on{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:15px}#free .hrt{width:22px;height:22px}#free a{color:#e9c98f;font-weight:600;text-underline-offset:4px}
 .end{padding:0 0 40px}.end footer{border:0}.end footer{margin-top:0}
 
 @media(max-width:760px){
@@ -171,17 +178,18 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}footer spa
  #hero .txt p{margin:12px 0 20px}#hero small{margin-top:12px}
  #hero .shade{background:linear-gradient(180deg,#07090d 0,#07090de0 38%,#07090d00 54%),linear-gradient(0deg,#07090d,#07090d00 20%)}
  .cap{width:auto;inset:auto 12px 10px;gap:0 8px}.cap strong{width:auto;font-size:20px;min-width:4.4em;text-align:right}
+ .thx>div>div{flex-wrap:wrap;padding:20px 22px;gap:14px 16px}.thx>div>div>div{flex:1}.thx .btn{margin:0;width:100%}
  .show{height:790px}#download{padding-top:326px}
  #many .txt{left:20px;right:20px;top:70px;transform:none;width:auto}#many .txt b{margin-top:14px}
 }
-@media(prefers-reduced-motion:reduce){.url i,.who .sp{animation:none}.rise{transition:none}}
+@media(prefers-reduced-motion:reduce){.url i,.who .sp,.fl{animation:none}.thx,.rise{transition:none}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><img src="img/icon.png" alt="">FluxDM</a>
- <a href="#features">Features</a><a href="ad/">Video</a><a href="https://github.com/SirMDigital/fluxdm-releases">GitHub</a>
+ <a href="#features">Features</a><a href="ad/">Video</a><a href="https://github.com/SirMDigital/fluxdm-releases">GitHub</a><a class="don" href="https://github.com/SirMDigital/fluxdm-releases/blob/main/DONATE.md"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg>Donate</a>
  <span class="soc"><a href="https://www.youtube.com/@SirMDigital" aria-label="SirMDigital on YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4.6c-3.300 0-6 .15-7.400.42A3 3 0 0 0 2.300 7.300C2 8.800 1.900 10.400 1.900 12s.1 3.200.4 4.700A3 3 0 0 0 4.600 19c1.400.27 4.100.42 7.400.42s6-.15 7.400-.42a3 3 0 0 0 2.300-2.300c.3-1.500.4-3.100.4-4.700s-.1-3.200-.4-4.700A3 3 0 0 0 19.400 5c-1.400-.25-4.100-.4-7.400-.4zM10 8.700v6.600l5.700-3.300z"/></svg></a><a href="https://www.instagram.com/sirmdigital" aria-label="SirMDigital on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.200"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1.200" fill="currentColor" stroke="none"/></svg></a></span>
  <a class="get" href="#download">Download</a>
 </div></nav>
@@ -191,7 +199,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}footer spa
  <div class="scene" id="stage" aria-hidden="true"></div><div class="shade"></div>
  <div class="txt"><h1>Downloads, done beautifully.</h1><p>A fast download manager for your PC and phone.</p>
   <div class="two"><a class="btn" data-get="win" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Windows</a><a class="btn" data-get="and" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Android</a></div>
-  <small>Free. No account. No ads.</small></div>
+  <small id="free" aria-live="polite">Free. No account. No ads.</small></div>
  <div class="cap"><strong id="name"></strong><div id="dots"></div><button id="pause" aria-label="Pause the animation"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pi" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div>
 </section>
 
@@ -201,6 +209,7 @@ footer a{text-decoration:none;padding:8px 0}footer a:hover{color:#fff}footer spa
   <a id="win-dl" href="https://github.com/SirMDigital/fluxdm-releases/releases/download/v4.0.8/FluxDM-Setup-4.0.8.exe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4 10.4 4.4v7.1H3zM11.4 4.2 21 3v8.5h-9.6zM3 12.5h7.4v7.1L3 18.6zM11.4 12.5H21V21l-9.6-1.3z"/></svg><div><b>Windows 10 and 11</b><span>Version <span class="ver">4.0.8</span>, <span id="ws">13 MB</span></span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
   <a id="and-dl" href="https://github.com/SirMDigital/fluxdm-releases/releases/download/v4.0.8/FluxDM-Android-4.0.8.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg><div><b>Android 7 or newer</b><span>Version <span class="ver">4.0.8</span>, <span id="as">32 MB</span></span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
  </div>
+ <div class="thx" id="thx" aria-live="polite"></div>
  <div class="notes"><p>Windows may say <b>"Windows protected your PC"</b>, because the file isn't code-signed. Click <b>More info</b>, then <b>Run anyway</b>.</p><p>Android asks to <b>allow installs</b> from your browser the first time. After that, FluxDM updates from inside the app.</p></div>
 </div></section>
 
@@ -401,7 +410,7 @@ document.querySelectorAll(".rise").forEach(e=>seen(e,(v,t)=>v&&t.classList.add("
  const note=()=>{if(innerWidth!==w)return;const m=innerHeight/2;for(const e of secs){const b=e.getBoundingClientRect();if(b.top<=m&&b.bottom>m){hold=scrollY<2?null:[e,(m-b.top)/b.height];return}}};
  addEventListener("scroll",note,{passive:true});note();
  addEventListener("resize",()=>{if(innerWidth===w)return;w=innerWidth;const back=()=>{if(!hold){scrollTo(0,0);return}const b=hold[0].getBoundingClientRect();scrollTo(0,scrollY+b.top+b.height*hold[1]-innerHeight/2)};const h=hold;back();requestAnimationFrame(()=>{hold=h;back()})})}
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const h=a.getAttribute("href"),t=document.querySelector(h);if(!t)return;e.preventDefault();scrollTo({top:h==="#top"?0:t.getBoundingClientRect().top+scrollY-(h==="#download"?0:90),behavior:still?"auto":"smooth"})}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const h=a.getAttribute("href"),t=h[0]==="#"&&document.querySelector(h);if(!t)return;e.preventDefault();scrollTo({top:h==="#top"?0:t.getBoundingClientRect().top+scrollY-(h==="#download"?0:90),behavior:still?"auto":"smooth"})}));
 const nav=()=>$("nav").classList.toggle("on",scrollY>40);addEventListener("scroll",nav,{passive:true});nav();
 
 /* the link box types three kinds of link */
@@ -415,6 +424,11 @@ const nav=()=>$("nav").classList.toggle("on",scrollY>40);addEventListener("scrol
 const ua=navigator.userAgent,sys=/Android/i.test(ua)?"and":/Windows NT/i.test(ua)?"win":"";
 const main=()=>{for(const k of["win","and"]){const b=document.querySelector(`[data-get=${k}]`);b.href=$(k+"-dl").href;const me=!sys||sys===k;b.classList.toggle("me",me);$(k+"-dl").classList.toggle("me",sys===k);if(sys&&!me)b.parentElement.append(b)}};
 main();
+/* a thank-you where the download was clicked, once per place */
+const heart=`<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#e9c98f2e"/><path class="fl" d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#e9c98f"/></svg>`,give="https://github.com/SirMDigital/fluxdm-releases/blob/main/DONATE.md";
+const thank=(id,html)=>()=>{const e=$(id);if(e.classList.contains("on"))return;e.innerHTML=html;e.offsetWidth;e.classList.add("on")};
+const top=thank("free",heart+`<span>Thank you! Like it? <a href="${give}">Donate</a> any amount.</span>`),low=thank("thx",`<div><div>${heart}<div><b>Thank you for downloading.</b><p>FluxDM is free. If you like it, you can support it.</p></div><a class="btn" href="${give}">Donate</a></div></div>`);
+for(const k of["win","and"]){document.querySelector(`[data-get=${k}]`).addEventListener("click",top);$(k+"-dl").addEventListener("click",low)}
 fetch("https://api.github.com/repos/SirMDigital/fluxdm-releases/releases/latest").then(r=>r.ok?r.json():0).then(r=>{if(!r)return;const f=x=>r.assets.find(a=>a.name.endsWith(x)),w=f(".exe"),d=f(".apk"),mb=a=>Math.round(a.size/1048576)+" MB";if(!w||!d)return;$("win-dl").href=w.browser_download_url;$("and-dl").href=d.browser_download_url;$("ws").textContent=mb(w);$("as").textContent=mb(d);document.querySelectorAll(".ver").forEach(e=>e.textContent=r.tag_name.replace(/^v/,""));main()}).catch(()=>{});
 }
 </script>
