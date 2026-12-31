@@ -31,7 +31,7 @@ header{position:relative;text-align:center;padding:clamp(330px,47vh,440px) 20px 
 header>h1,header>p{position:relative}header p{margin-top:16px;font-size:19px}
 .ways{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
 .way{display:flex;flex-direction:column;padding:28px;border-radius:24px;background:#14151af2}
-.way>p{margin-top:8px;font-size:16px;min-height:6.2em}
+.way>p{margin-top:8px;font-size:16px;min-height:0}
 .pic{height:212px;margin:18px 0 22px;display:grid;place-items:center;perspective:900px}
 .pic>img{width:200px;height:200px;border-radius:16px}
 .pay{width:min(270px,100%);aspect-ratio:1.586;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;color:#2a1c05;background:linear-gradient(120deg,#f6dfb2,#e2b973 48%,#c98d4a);transform:rotateY(-16deg) rotateX(9deg) rotateZ(-2deg);box-shadow:0 30px 50px -20px #000;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -43,7 +43,6 @@ header>h1,header>p{position:relative}header p{margin-top:16px;font-size:19px}
 .scan{margin-top:auto;min-height:52px;display:grid;place-items:center;font-size:16px;color:var(--ink)}.touch{display:none}
 code{display:block;margin:auto 0 16px;font:500 clamp(12px,3.3vw,13.5px)/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--ink);text-align:center}
 .way>p b{color:var(--ink);font-weight:600}
-.know{margin:64px auto 0;max-width:760px;text-align:center;font-size:16px;display:grid;gap:10px}
 footer{padding:56px 0 40px;text-align:center;font-size:15px;color:var(--dim)}
 @media(max-width:960px){.ways{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto;margin-top:44px}.way>p{min-height:0}}
 @media(max-width:760px){header{padding-top:300px}header p{font-size:17px}nav .hide{display:none}
@@ -56,17 +55,16 @@ footer{padding:56px 0 40px;text-align:center;font-size:15px;color:var(--dim)}
 <header><canvas id="heart" aria-hidden="true"></canvas><h1>Keep FluxDM free.</h1><p>If you like it, support it. Even $1 helps.</p></header>
 <main class="wrap">
  <div class="ways">
-  <section class="way"><h2>Card</h2><p>Visa or Mastercard, from $1. Choose "Pay online with your card" and type any amount. The grey 100 there is only an example.</p>
+  <section class="way"><h2>Card or Suyool</h2><p>Visa, Mastercard or the Suyool app.</p>
    <div class="pic" aria-hidden="true"><div class="pay"><i></i><div>FluxDM<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg></div></div></div>
-   <a class="btn gold" href="https://payments.suyool.com/pay/g680_FluxDMSupport">Donate by card</a></section>
-  <section class="way qr"><h2>Whish</h2><p>Any amount, for people who have the Whish app on their phone.</p>
+   <a class="btn gold" href="https://payments.suyool.com/pay/g680_FluxDMSupport">Donate</a></section>
+  <section class="way qr"><h2>Whish</h2><p>With the Whish app.</p>
    <div class="pic"><img src="whish-qr.png" width="200" height="200" alt="Whish QR code for donating to FluxDM"></div>
    <span class="scan">Scan it with the Whish app</span><a class="btn touch" href="https://whish.money/app/pay/kNeTpptYr">Open in Whish</a></section>
-  <section class="way qr"><h2>USDT</h2><p>Any amount. <b>Send only USDT, only on BNB Smart Chain</b> (BEP20 or BSC). Anything else can be lost.</p>
+  <section class="way qr"><h2>USDT</h2><p>Only on BNB Smart Chain (BEP20).</p>
    <div class="pic"><img src="usdt-qr.png" width="200" height="200" alt="QR code of the USDT address on BNB Smart Chain"></div>
    <code id="addr">0x7289D99694313f266b99412D3940e657aBEC4640</code><button class="btn" id="copy" aria-live="polite">Copy address</button></section>
  </div>
- <div class="know"><p>A donation is a gift. Every feature stays free for everybody. It isn't tax-deductible, and a crypto payment can't be taken back.</p><p>Only use the links, codes and address on this page. FluxDM never asks for money in a message. Please don't donate if the law where you live, or sanctions, forbid it.</p></div>
 </main>
 <footer class="wrap">Thank you for using FluxDM.</footer>
 <script>

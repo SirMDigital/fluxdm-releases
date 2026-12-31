@@ -10,7 +10,7 @@ Pick one:
 
 1. Click the button. The payment page of Suyool opens.
 2. Choose **Pay online with your card**.
-3. Type your name and the amount in US dollars, then press **Continue**. Any amount from $1 is fine: the grey 100 in the box is only an example.
+3. Type your name and the amount in US dollars, then press **Continue**.
 
 ## 2. Whish
 
