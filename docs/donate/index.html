@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donate to FluxDM</title>
+<meta name="description" content="FluxDM is free. If you like it, you can support it by card, Whish or USDT.">
+<meta property="og:title" content="Donate to FluxDM">
+<meta property="og:description" content="FluxDM is free. If you like it, you can support it.">
+<meta property="og:image" content="https://sirmdigital.github.io/fluxdm-releases/img/share.jpg">
+<meta property="og:url" content="https://sirmdigital.github.io/fluxdm-releases/donate/">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../Inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(../Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--a:#e9c98f;--ink:#f2f4f8;--dim:#a3abb9;--bg:#07090d}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}p{margin:0;color:var(--dim);text-wrap:pretty}
+h1,h2{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,72px)}h2{font-size:26px;letter-spacing:-.025em}
+:focus-visible{outline:2px solid var(--a);outline-offset:4px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+nav{position:absolute;inset:0 0 auto;z-index:3}nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+nav a{text-decoration:none;font-size:15px;color:var(--dim);padding:10px 0}nav a:hover{color:var(--ink)}
+nav .logo{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);font-weight:600;font-size:17px}nav .logo img{width:30px;height:30px}
+nav .get,nav .get:hover{color:#07090d;background:var(--ink);border-radius:99px;padding:8px 18px;font-weight:600}
+header{position:relative;text-align:center;padding:clamp(330px,47vh,440px) 20px 0}
+#heart{position:absolute;left:0;top:0;width:100%;height:calc(100% + 160px);pointer-events:none;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+header>h1,header>p{position:relative}header p{margin-top:16px;font-size:19px}
+.ways{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.way{display:flex;flex-direction:column;padding:28px;border-radius:24px;background:#14151af2}
+.way>p{margin-top:8px;font-size:16px;min-height:6.2em}
+.pic{height:212px;margin:18px 0 22px;display:grid;place-items:center;perspective:900px}
+.pic>img{width:200px;height:200px;border-radius:16px}
+.pay{width:min(270px,100%);aspect-ratio:1.586;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;color:#2a1c05;background:linear-gradient(120deg,#f6dfb2,#e2b973 48%,#c98d4a);transform:rotateY(-16deg) rotateX(9deg) rotateZ(-2deg);box-shadow:0 30px 50px -20px #000;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.way:hover .pay{transform:rotateY(8deg) rotateX(4deg)}
+.pay i{width:42px;height:31px;border-radius:7px;background:linear-gradient(135deg,#fff3d6,#c9a25d)}
+.pay div{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:18px}.pay svg{width:26px;height:26px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;margin-top:auto;border:0;border-radius:99px;background:#ffffff1c;color:var(--ink);font:650 17px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:#ffffff30}.btn.gold{background:var(--a);color:#2a1c05}.btn.gold:hover{background:#f3d9a8}
+.scan{margin-top:auto;min-height:52px;display:grid;place-items:center;font-size:16px;color:var(--ink)}.touch{display:none}
+code{display:block;margin:auto 0 16px;font:500 clamp(12px,3.3vw,13.5px)/1.6 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--ink);text-align:center}
+.way>p b{color:var(--ink);font-weight:600}
+.know{margin:64px auto 0;max-width:760px;text-align:center;font-size:16px;display:grid;gap:10px}
+footer{padding:56px 0 40px;text-align:center;font-size:15px;color:var(--dim)}
+@media(max-width:960px){.ways{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto;margin-top:44px}.way>p{min-height:0}}
+@media(max-width:760px){header{padding-top:300px}header p{font-size:17px}nav .hide{display:none}
+ .way{padding:24px 22px}.way.qr .pic{display:none}.way.qr .btn,.way.qr code{margin-top:20px}.scan{display:none}.touch{display:flex}}
+@media(prefers-reduced-motion:reduce){.pay{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="../"><img src="../img/icon.png" alt="">FluxDM</a><a class="hide" href="../">Website</a><a class="get" href="../#download">Download</a></div></nav>
+<header><canvas id="heart" aria-hidden="true"></canvas><h1>Keep FluxDM free.</h1><p>If you like it, support it. Even $1 helps.</p></header>
+<main class="wrap">
+ <div class="ways">
+  <section class="way"><h2>Card</h2><p>Visa or Mastercard, from $1. Choose "Pay online with your card" and type any amount. The grey 100 there is only an example.</p>
+   <div class="pic" aria-hidden="true"><div class="pay"><i></i><div>FluxDM<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg></div></div></div>
+   <a class="btn gold" href="https://payments.suyool.com/pay/g680_FluxDMSupport">Donate by card</a></section>
+  <section class="way qr"><h2>Whish</h2><p>Any amount, for people who have the Whish app on their phone.</p>
+   <div class="pic"><img src="whish-qr.png" width="200" height="200" alt="Whish QR code for donating to FluxDM"></div>
+   <span class="scan">Scan it with the Whish app</span><a class="btn touch" href="https://whish.money/app/pay/kNeTpptYr">Open in Whish</a></section>
+  <section class="way qr"><h2>USDT</h2><p>Any amount. <b>Send only USDT, only on BNB Smart Chain</b> (BEP20 or BSC). Anything else can be lost.</p>
+   <div class="pic"><img src="usdt-qr.png" width="200" height="200" alt="QR code of the USDT address on BNB Smart Chain"></div>
+   <code id="addr">0x7289D99694313f266b99412D3940e657aBEC4640</code><button class="btn" id="copy" aria-live="polite">Copy address</button></section>
+ </div>
+ <div class="know"><p>A donation is a gift. Every feature stays free for everybody. It isn't tax-deductible, and a crypto payment can't be taken back.</p><p>Only use the links, codes and address on this page. FluxDM never asks for money in a message. Please don't donate if the law where you live, or sanctions, forbid it.</p></div>
+</main>
+<footer class="wrap">Thank you for using FluxDM.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),A=$("addr").textContent;
+$("copy").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(A);ok=true}catch{const s=getSelection(),r=document.createRange();r.selectNodeContents($("addr"));s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch{}}
+ $("copy").textContent=ok?"Copied":"Select it and copy";setTimeout(()=>$("copy").textContent="Copy address",2200)};
+
+/* light falls into a heart until it is full, then it beats */
+const c=$("heart"),g=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches,TAU=Math.PI*2,cl=x=>Math.min(1,Math.max(0,x)),P=new Path2D("M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z");
+const rnd=(i,n)=>(Math.sin((i+3)*n)*43758.5453%1+1)%1,D=Array.from({length:46},(_,i)=>[rnd(i,12.9),rnd(i,78.2),rnd(i,37.7)]);let W,H,q,t=still?9:0,last,on=true;
+const size=()=>{W=c.clientWidth;H=c.clientHeight;q=Math.min(devicePixelRatio||1,2);c.width=W*q;c.height=H*q;draw()};
+const draw=()=>{const s=Math.min(W*.5,W<760?200:260)/16,x=W/2,y=W<760?190:Math.min(innerHeight*.27,250),k=cl((t-.4)/3.2),lv=k*k*(3-2*k),full=cl((t-3.5)/.8),be=full*Math.pow(Math.max(0,Math.sin((t-3.5)*2.6)),6)*.045,z=s*(1+be);
+ g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+ let G=g.createRadialGradient(x,y,0,x,y,Math.max(420,W*.42));G.addColorStop(0,`rgba(214,150,70,${.12+.2*lv+be*2})`);G.addColorStop(.45,`rgba(150,90,35,${.05+.09*lv})`);G.addColorStop(1,"rgba(120,70,20,0)");g.fillStyle=G;g.fillRect(0,0,W,H);
+ const fy=y+s*11.5;g.lineCap="round";
+ for(let i=0;i<4;i++){const p=((t*.16+i/4)%1),r=70+p*Math.min(W*.5,620);g.strokeStyle=`rgba(233,190,120,${.3*(1-p)*Math.min(1,p*6)*(.3+.7*lv)})`;g.lineWidth=1.6;g.beginPath();g.ellipse(x,fy,r,r*.2,0,0,TAU);g.stroke()}
+ g.globalCompositeOperation="lighter";
+ for(const[a,b,e]of D){const u=(t*(.34+.3*b)+e)%1,sp=(a-.5)*(1-u*.75)*s*17,X=x+sp,Y=-30+(y-s*2+30)*u*u,l=14+60*u,o=Math.sin(Math.PI*u)*(.75-.45*full);G=g.createLinearGradient(0,Y-l,0,Y);G.addColorStop(0,"rgba(233,190,120,0)");G.addColorStop(1,`rgba(255,226,170,${o})`);g.strokeStyle=G;g.lineWidth=1.2+1.6*b;g.beginPath();g.moveTo(X+sp*.12*(1-u),Y-l);g.lineTo(X,Y);g.stroke()}
+ g.globalCompositeOperation="source-over";
+ g.save();g.translate(x,y);g.scale(z,z);g.translate(-12,-12.4);g.fillStyle="#1a140ce6";g.fill(P);
+ g.save();g.clip(P);const top=21-17.4*lv,w=(1-full)*.45;g.beginPath();g.moveTo(0,24);for(let i=0;i<=24;i+=.25)g.lineTo(i,top+w*Math.sin(i*.75+t*4)+w*.5*Math.sin(i*1.3-t*3));g.lineTo(24,24);g.closePath();G=g.createLinearGradient(4,4,20,21);G.addColorStop(0,"#fbe7bf");G.addColorStop(.5,"#e6bd78");G.addColorStop(1,"#c98444");g.fillStyle=G;g.fill();
+ const sh=((t*.16)%1)*60-18;G=g.createLinearGradient(sh,0,sh+6,3);G.addColorStop(0,"#fff0");G.addColorStop(.5,`rgba(255,255,255,${.5*full})`);G.addColorStop(1,"#fff0");g.fillStyle=G;g.fillRect(0,0,24,24);g.restore();
+ g.strokeStyle="#f3d9a8b0";g.lineWidth=1.6/z;g.stroke(P);g.restore()};
+const loop=n=>{if(!on)return;t+=Math.min(.05,(n-last)/1000);last=n;draw();requestAnimationFrame(loop)};
+new ResizeObserver(size).observe(c);size();
+if(!still){on=false;new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(c)}
+}
+</script>
+</body>
+</html>

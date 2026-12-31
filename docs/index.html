@@ -189,7 +189,7 @@ nav .don{display:flex;align-items:center;gap:7px}.don svg{width:16px;height:16px
 <body>
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><img src="img/icon.png" alt="">FluxDM</a>
- <a href="#features">Features</a><a href="ad/">Video</a><a href="https://github.com/SirMDigital/fluxdm-releases">GitHub</a><a class="don" href="https://github.com/SirMDigital/fluxdm-releases/blob/main/DONATE.md"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg>Donate</a>
+ <a href="#features">Features</a><a href="ad/">Video</a><a href="https://github.com/SirMDigital/fluxdm-releases">GitHub</a><a class="don" href="donate/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg>Donate</a>
  <span class="soc"><a href="https://www.youtube.com/@SirMDigital" aria-label="SirMDigital on YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4.6c-3.300 0-6 .15-7.400.42A3 3 0 0 0 2.300 7.300C2 8.800 1.900 10.400 1.900 12s.1 3.200.4 4.700A3 3 0 0 0 4.600 19c1.400.27 4.100.42 7.400.42s6-.15 7.400-.42a3 3 0 0 0 2.300-2.300c.3-1.500.4-3.100.4-4.700s-.1-3.200-.4-4.700A3 3 0 0 0 19.400 5c-1.400-.25-4.100-.4-7.400-.4zM10 8.700v6.600l5.700-3.300z"/></svg></a><a href="https://www.instagram.com/sirmdigital" aria-label="SirMDigital on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.200"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1.200" fill="currentColor" stroke="none"/></svg></a></span>
  <a class="get" href="#download">Download</a>
 </div></nav>
@@ -259,7 +259,7 @@ nav .don{display:flex;align-items:center;gap:7px}.don svg{width:16px;height:16px
  <div class="two"><a class="btn" href="https://www.youtube.com/@SirMDigital"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4.6c-3.300 0-6 .15-7.400.42A3 3 0 0 0 2.300 7.300C2 8.800 1.900 10.400 1.900 12s.1 3.200.4 4.700A3 3 0 0 0 4.600 19c1.400.27 4.100.42 7.400.42s6-.15 7.400-.42a3 3 0 0 0 2.300-2.300c.3-1.500.4-3.100.4-4.700s-.1-3.200-.4-4.700A3 3 0 0 0 19.400 5c-1.400-.25-4.100-.4-7.400-.4zM10 8.700v6.600l5.700-3.300z"/></svg>YouTube</a><a class="btn" href="https://www.instagram.com/sirmdigital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.200"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r="1.200" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
 </div></section>
 <div class="wrap end">
- <footer><span>FluxDM is free, under the MIT licence. Space photo: NASA/ESA, Hubble.</span><a href="https://github.com/SirMDigital/fluxdm-releases/blob/main/CHANGELOG.md">What's new</a><a href="https://github.com/SirMDigital/fluxdm-releases/issues/new/choose">Report a problem</a><a href="https://github.com/SirMDigital/fluxdm-releases/blob/main/DONATE.md">Donate</a><a href="https://github.com/SirMDigital">GitHub</a></footer>
+ <footer><span>FluxDM is free, under the MIT licence. Space photo: NASA/ESA, Hubble.</span><a href="https://github.com/SirMDigital/fluxdm-releases/blob/main/CHANGELOG.md">What's new</a><a href="https://github.com/SirMDigital/fluxdm-releases/issues/new/choose">Report a problem</a><a href="donate/">Donate</a><a href="https://github.com/SirMDigital">GitHub</a></footer>
 </div>
 
 <script>
@@ -425,7 +425,7 @@ const ua=navigator.userAgent,sys=/Android/i.test(ua)?"and":/Windows NT/i.test(ua
 const main=()=>{for(const k of["win","and"]){const b=document.querySelector(`[data-get=${k}]`);b.href=$(k+"-dl").href;const me=!sys||sys===k;b.classList.toggle("me",me);$(k+"-dl").classList.toggle("me",sys===k);if(sys&&!me)b.parentElement.append(b)}};
 main();
 /* a thank-you where the download was clicked, once per place */
-const heart=`<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#e9c98f2e"/><path class="fl" d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#e9c98f"/></svg>`,give="https://github.com/SirMDigital/fluxdm-releases/blob/main/DONATE.md";
+const heart=`<svg class="hrt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#e9c98f2e"/><path class="fl" d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" fill="#e9c98f"/></svg>`,give="donate/";
 const thank=(id,html)=>()=>{const e=$(id);if(e.classList.contains("on"))return;e.innerHTML=html;e.offsetWidth;e.classList.add("on")};
 const top=thank("free",heart+`<span>Thank you! Like it? <a href="${give}">Donate</a> any amount.</span>`),low=thank("thx",`<div><div>${heart}<div><b>Thank you for downloading.</b><p>FluxDM is free. If you like it, you can support it.</p></div><a class="btn" href="${give}">Donate</a></div></div>`);
 for(const k of["win","and"]){document.querySelector(`[data-get=${k}]`).addEventListener("click",top);$(k+"-dl").addEventListener("click",low)}
