@@ -1,31 +1,27 @@
 <div align="center">
 
-<img src="docs/icon.png" width="96" alt="FluxDM icon">
+<a href="https://sirmdigital.github.io/fluxdm-releases/"><picture><source media="(max-width: 767px)" srcset="docs/readme/hero-ph.webp"><img src="docs/readme/hero-pc.webp" width="100%" alt="FluxDM. Downloads, done beautifully. A fast download manager for your PC and phone."></picture></a>
 
-# FluxDM
+<a href="https://github.com/SirMDigital/fluxdm-releases/releases/latest"><img src="docs/readme/btn-windows.png" height="50" alt="Download FluxDM for Windows"></a>
+<a href="https://github.com/SirMDigital/fluxdm-releases/releases/latest"><img src="docs/readme/btn-android.png" height="50" alt="Download FluxDM for Android"></a>
+<a href="https://sirmdigital.github.io/fluxdm-releases/"><img src="docs/readme/btn-website.png" height="50" alt="Visit the FluxDM website"></a>
+<a href="https://sirmdigital.github.io/fluxdm-releases/donate/"><img src="docs/readme/btn-donate.png" height="50" alt="Donate to FluxDM"></a>
 
-**A fast, good-looking download manager for Windows and Android.**<br>
-Multi-connection downloads, videos from 1000+ sites and a built-in torrent client in one small app,
-and your PC and phone working together.
-
-[![Download](https://img.shields.io/github/v/release/SirMDigital/fluxdm-releases?label=download&color=e9c98f)](https://github.com/SirMDigital/fluxdm-releases/releases/latest)
-![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
-![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-
-<a href="https://sirmdigital.github.io/fluxdm-releases/"><img src="docs/website-button.svg" height="56" alt="Visit the FluxDM website"></a>
-<a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="56" alt="Donate to FluxDM"></a><br>
-<sub>FluxDM is free. Any amount helps, by card, Whish or USDT.</sub>
+Free. No account. No ads.
 
 https://github.com/user-attachments/assets/6fbeb10b-6161-4400-9927-72eb52ae2c5f
 
 <sub>Music: <a href="https://ncs.io/underskin">WHVTHEDUCK - underskin</a>, provided by NoCopyrightSounds</sub>
 
-<img src="docs/screenshots/pc-main.png" width="900" alt="FluxDM main window with downloads, game artwork and the details panel">
+<picture><source media="(max-width: 767px)" srcset="docs/readme/duo-ph.webp"><img src="docs/readme/duo-pc.webp" width="100%" alt="Your PC and phone, together. Send files straight between them."></picture>
+
+<picture><source media="(max-width: 767px)" srcset="docs/readme/many-ph.webp"><img src="docs/readme/many-pc.webp" width="100%" alt="One file. Up to 64 connections. When one finishes early, it helps the slowest."></picture>
 
 </div>
 
-## Download
+<details>
+<summary><b>How to install</b></summary>
+<br>
 
 | | |
 |---|---|
@@ -39,9 +35,13 @@ install it by itself when nothing is downloading and its window is closed; Andro
 FluxDM needs nothing else installed. On Windows it uses Microsoft Edge WebView2, which comes with Windows 11 and
 current Windows 10 (the setup adds it if it's missing).
 
-## Features
+</details>
 
-### Fast, reliable downloads
+<details>
+<summary><b>All features</b></summary>
+<br>
+
+#### Fast, reliable downloads
 - **Up to 64 connections per file.** A connection that finishes early takes over half of the slowest one's work.
 - **Survives anything:** pause, crash, reboot or a dropped connection, and the download continues where it stopped.
 - **Mirrors** are used in parallel, each one checked to serve the same file first.
@@ -50,33 +50,33 @@ current Windows 10 (the setup adds it if it's missing).
 - **Clear problems, automatic fixes:** temporary failures retry by themselves, stuck connections are replaced, and the
   **Health** page tells you exactly what went wrong with a one-click fix.
 
-### Videos and audio
+#### Videos and audio
 - YouTube, public Telegram posts and 1000+ other sites, up to 4K, audio-only MP3/M4A, or whole playlists.
 - On Windows, yt-dlp and FFmpeg are fetched from their official releases the first time you need them. On Android everything needed is already in the app.
 
-### Built-in torrent client
+#### Built-in torrent client
 - Magnet links and `.torrent` files, with TCP + µTP, DHT, UPnP and fast resume.
 - Handles huge torrents and magnet links with thousands of files: a Files tab with folders, **search, Select all / none**, and smooth scrolling.
 - Pick the files you want, **download in order** to watch a video while it downloads, and set separate upload limits
   for downloading and seeding, with a ratio or time target.
 - Recheck, reannounce, add trackers, move data, export the `.torrent` or copy the magnet link.
 
-### Organised your way
+#### Organised your way
 - **Queues** with a scheduler (days, start and stop times), their own speed limits and retry rules.
 - **Speed limits** globally, per queue and per download, plus a speed schedule.
 - **When a queue finishes:** exit, sleep, hibernate, shut down or restart, with a countdown you can cancel.
 - Categories, sorting, grouping, a table view and **statistics** of what you downloaded.
 
-### Get files out
+#### Get files out
 - **Copy files** (right-click or Ctrl+C) and paste them in Explorer, or **drag** finished downloads onto Explorer or the desktop. **Show in folder** scrolls to the file.
 
-### Looks good
+#### Looks good
 - **Game and app artwork:** downloads get their real banner and icon from Steam, the Microsoft Store, PlayStation,
   GOG and more, including covers for Switch, Wii, GameCube, Wii U, DS, 3DS, PS1-PS3, PSP and retro consoles, and the window takes on the colours of what you're downloading.
 - **Arabic** on the PC too, with a right-to-left layout (**Settings → General**).
 - Ten ready-made looks, accent and app icon colours in **Settings → Appearance**; its **Advanced** part holds glass themes (Frost, Aurora, Smoke, Crystal, Obsidian), panel, edge, blur and menu opacity, wallpaper and background colours.
 
-### Catches downloads for you
+#### Catches downloads for you
 - The **browser extension** for Firefox, Waterfox and similar browsers (signed by Mozilla), and for Chrome, Edge, Brave, Opera
   and Vivaldi. **Settings → Browser → Set up** adds it for you in most of them. In Chrome, Edge, Brave and Opera that also turns
   on Developer mode, which has to stay on; in Vivaldi you add it by hand, step by step.
@@ -84,7 +84,7 @@ current Windows 10 (the setup adds it if it's missing).
 - Copy a link and FluxDM offers to download it. Drag links, `.txt` lists or `.torrent` files onto the window.
 - FluxDM can be your `magnet:` link handler.
 
-### Your PC and phone, together
+#### Your PC and phone, together
 - **Devices:** FluxDM finds your other PCs and your phone on your home network. Pair once, like Bluetooth. Away from home, paired devices can also reach each other over [Tailscale](https://tailscale.com), if you use it on both.
 - **See and control** another device's downloads live, right in your own list. Remove them with a confirmation, or move them to a folder, USB drive or SD card on that device (both devices need 3.6.0 or newer). Choose which files of another device's torrent to download, and set its speed limits and banners.
 - **Download on another device:** pick it under "Download on" in the Add window.
@@ -99,7 +99,11 @@ current Windows 10 (the setup adds it if it's missing).
 <img src="docs/screenshots/pc-devices.png" width="440" alt="Devices window with a paired laptop and phone">
 </div>
 
-## FluxDM on Android
+</details>
+
+<details>
+<summary><b>FluxDM on Android</b></summary>
+<br>
 
 The same engine with its own phone screens: Downloads, Browse, Queues and Devices tabs, a download page with
 Open and Share, swipe to pause or remove, and a notification per download.
@@ -125,7 +129,11 @@ Open and Share, swipe to pause or remove, and a notification per download.
 Videos download on the phone too. The browser extension is only for browsers on a PC: on the phone, share a link to
 FluxDM or use its Browse tab. **Settings → On this phone** lists what else the phone app leaves out.
 
-## Privacy and security
+</details>
+
+<details>
+<summary><b>Privacy and security</b></summary>
+<br>
 
 - No account, no ads, no telemetry. Your download list and settings stay on your devices.
 - Artwork lookups send a download's name to the store it searches (Steam, Microsoft Store…); turn off **Find game pictures online** in **Settings → Appearance → Advanced** to stop them.
@@ -136,7 +144,11 @@ FluxDM or use its Browse tab. **Settings → On this phone** lists what else the
 What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an idea?
 [Open an issue](https://github.com/SirMDigital/fluxdm-releases/issues/new/choose).
 
-## Command line
+</details>
+
+<details>
+<summary><b>Command line</b></summary>
+<br>
 
 | | |
 |---|---|
@@ -145,25 +157,27 @@ What's new in each version: [CHANGELOG.md](CHANGELOG.md). Found a bug or have an
 | `FluxDM.exe --exit` | asks the running copy to pause everything, save and quit |
 | `FLUXDM_DATA=<folder>` | uses another data folder; such a copy runs beside the normal one (for testing) |
 
-## Support FluxDM
+</details>
 
-FluxDM is free, and every feature stays free. If you'd like to help, you can donate any amount by card, with Whish or in USDT.
-
-<a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="48" alt="Donate to FluxDM"></a>
-
-**USDT**, only on the **BNB Smart Chain (BEP20)** network (there is a QR code on the [donate page](DONATE.md#3-usdt-crypto)):
-
-```
-0x7289D99694313f266b99412D3940e657aBEC4640
-```
-
-Send only USDT and choose that network: coins sent on another one can be lost.
-
-## Credits
+<details>
+<summary><b>Credits</b></summary>
+<br>
 
 [librqbit](https://github.com/ikatson/rqbit) (Apache-2.0), [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 (Unlicense, downloaded on Windows and bundled on Android), [FFmpeg](https://ffmpeg.org) builds by gyan.dev (GPL, downloaded on
 Windows only), [Tauri](https://tauri.app) (MIT/Apache-2.0). Android also bundles CPython (PSF) and QuickJS (MIT); see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+</details>
+
+<div align="center">
+
+<a href="https://sirmdigital.github.io/fluxdm-releases/donate/"><img src="docs/readme/heart.webp" width="100%" alt="Keep FluxDM free. If you like it, support it. Even $1 helps."></a>
+
+<a href="https://sirmdigital.github.io/fluxdm-releases/donate/"><img src="docs/readme/btn-donate.png" height="50" alt="Donate to FluxDM"></a>
+
+<sub>Website not opening? <a href="DONATE.md">Donate here</a>.</sub>
+
+</div>
 
 ## License
 
