@@ -90,7 +90,7 @@ const draw=()=>{const s=Math.min(W*.5,W<760?200:260)/16,x=W/2,y=W<760?190:Math.m
  g.save();g.clip(P);const top=21-17.4*lv,w=(1-full)*.45;g.beginPath();g.moveTo(0,24);for(let i=0;i<=24;i+=.25)g.lineTo(i,top+w*Math.sin(i*.75+t*4)+w*.5*Math.sin(i*1.3-t*3));g.lineTo(24,24);g.closePath();G=g.createLinearGradient(4,4,20,21);G.addColorStop(0,"#fbe7bf");G.addColorStop(.5,"#e6bd78");G.addColorStop(1,"#c98444");g.fillStyle=G;g.fill();
  const sh=((t*.16)%1)*60-18;G=g.createLinearGradient(sh,0,sh+6,3);G.addColorStop(0,"#fff0");G.addColorStop(.5,`rgba(255,255,255,${.5*full})`);G.addColorStop(1,"#fff0");g.fillStyle=G;g.fillRect(0,0,24,24);g.restore();
  g.strokeStyle="#f3d9a8b0";g.lineWidth=1.6/z;g.stroke(P);g.restore()};
-const loop=n=>{if(!on)return;t+=Math.min(.05,(n-last)/1000);last=n;draw();requestAnimationFrame(loop)};
+const loop=n=>{if(!on)return;if(n-last<9.4){requestAnimationFrame(loop);return}t+=Math.min(.05,(n-last)/1000);last=n;draw();requestAnimationFrame(loop)};
 new ResizeObserver(size).observe(c);size();
 if(!still){on=false;new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)on=false}).observe(c)}
 }
