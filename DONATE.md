@@ -1,43 +1,47 @@
-# Donate to FluxDM
+<div align="center">
 
-FluxDM is free. If you like it, you can send any amount to support it. Thank you!
+# Keep FluxDM free.
 
-Pick one:
+If you like it, support it. Even $1 helps.
 
-## 1. Visa or Mastercard
+<br>
+
+<img src="docs/donate/visa.svg" height="44" alt="Visa"> <img src="docs/donate/mastercard.svg" height="44" alt="Mastercard"> <img src="docs/donate/suyool.svg" height="44" alt="Suyool">
+
+## Card or Suyool
+
+Visa, Mastercard or the Suyool app.
 
 <a href="https://payments.suyool.com/pay/g680_FluxDMSupport"><img src="docs/donate/card-button.svg" height="56" alt="Donate by card"></a>
 
-1. Click the button. The payment page of Suyool opens.
-2. Choose **Pay online with your card**.
-3. Type your name and the amount in US dollars, then press **Continue**.
+<br>
 
-## 2. Whish
+<img src="docs/donate/whish.png" height="44" alt="Whish Money">
 
-Only for people who have the Whish app.
+## Whish
 
-<img src="docs/donate/whish-qr.png" width="240" alt="Whish QR code for donating to FluxDM">
+Scan it with the Whish app, or [open it on your phone](https://whish.money/app/pay/kNeTpptYr).
 
-- **Reading this on a PC?** Open the Whish app on your phone and scan this code.
-- **Reading this on your phone?** [Open it in the Whish app](https://whish.money/app/pay/kNeTpptYr).
+<img src="docs/donate/whish-qr.png" width="220" alt="Whish QR code for donating to FluxDM">
 
-## 3. USDT (crypto)
+<br>
 
-Only on the **BNB Smart Chain (BEP20)** network.
+<img src="docs/donate/usdt.svg" height="44" alt="Tether USDT">
+
+## USDT
+
+Only on BNB Smart Chain (BEP20).
+
+<img src="docs/donate/usdt-qr.png" width="220" alt="QR code of the USDT address on BNB Smart Chain (BEP20) for donating to FluxDM">
+
+</div>
 
 ```
 0x7289D99694313f266b99412D3940e657aBEC4640
 ```
 
-<img src="docs/donate/usdt-qr.png" width="240" alt="QR code of the USDT address on BNB Smart Chain (BEP20) for donating to FluxDM">
+<div align="center">
 
-1. Copy the address with the button at its right end, or scan the code with your wallet app.
-2. In your wallet or exchange, send **USDT** and choose the network **BNB Smart Chain**, also called **BEP20** or **BSC**.
-3. Before you send, check that the address is the same as on this page. It starts with `0x7289` and ends with `4640`.
+Thank you for using FluxDM.
 
-**Send only USDT, and only on this network.** Coins sent on another network can be lost, and nobody can take a crypto payment back.
-
-## Good to know
-
-- A donation is a gift. It buys nothing extra: every feature is free for everybody.
-- Only use the links, the codes and the address on this page. FluxDM never asks for money in a message.
+</div>
