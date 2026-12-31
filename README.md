@@ -13,6 +13,7 @@ and your PC and phone working together.
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+<a href="https://sirmdigital.github.io/fluxdm-releases/"><img src="docs/website-button.svg" height="56" alt="Visit the FluxDM website"></a>
 <a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="56" alt="Donate to FluxDM"></a><br>
 <sub>FluxDM is free. Any amount helps, by card, Whish or USDT.</sub>
 
