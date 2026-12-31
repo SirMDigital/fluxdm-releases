@@ -32,6 +32,7 @@ header>h1,header>p{position:relative}header p{margin-top:16px;font-size:19px}
 .ways{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
 .way{display:flex;flex-direction:column;padding:28px;border-radius:24px;background:#14151af2}
 .way>p{margin-top:8px;font-size:16px;min-height:0}
+.logos{display:flex;gap:8px;margin-bottom:18px}.logos img{height:44px;border-radius:10px}
 .pic{height:212px;margin:18px 0 22px;display:grid;place-items:center;perspective:900px}
 .pic>img{width:200px;height:200px;border-radius:16px}
 .pay{width:min(270px,100%);aspect-ratio:1.586;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;color:#2a1c05;background:linear-gradient(120deg,#f6dfb2,#e2b973 48%,#c98d4a);transform:rotateY(-16deg) rotateX(9deg) rotateZ(-2deg);box-shadow:0 30px 50px -20px #000;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -55,13 +56,13 @@ footer{padding:56px 0 40px;text-align:center;font-size:15px;color:var(--dim)}
 <header><canvas id="heart" aria-hidden="true"></canvas><h1>Keep FluxDM free.</h1><p>If you like it, support it. Even $1 helps.</p></header>
 <main class="wrap">
  <div class="ways">
-  <section class="way"><h2>Card or Suyool</h2><p>Visa, Mastercard or the Suyool app.</p>
+  <section class="way"><div class="logos"><img src="visa.svg" width="66" height="44" alt="Visa"><img src="mastercard.svg" width="66" height="44" alt="Mastercard"><img src="suyool.svg" width="44" height="44" alt="Suyool"></div><h2>Card or Suyool</h2><p>Visa, Mastercard or the Suyool app.</p>
    <div class="pic" aria-hidden="true"><div class="pay"><i></i><div>FluxDM<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5 4.2 12.7a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z"/></svg></div></div></div>
    <a class="btn gold" href="https://payments.suyool.com/pay/g680_FluxDMSupport">Donate</a></section>
-  <section class="way qr"><h2>Whish</h2><p>With the Whish app.</p>
+  <section class="way qr"><div class="logos"><img src="whish.png" width="44" height="44" alt="Whish Money"></div><h2>Whish</h2><p>With the Whish app.</p>
    <div class="pic"><img src="whish-qr.png" width="200" height="200" alt="Whish QR code for donating to FluxDM"></div>
    <span class="scan">Scan it with the Whish app</span><a class="btn touch" href="https://whish.money/app/pay/kNeTpptYr">Open in Whish</a></section>
-  <section class="way qr"><h2>USDT</h2><p>Only on BNB Smart Chain (BEP20).</p>
+  <section class="way qr"><div class="logos"><img src="usdt.svg" width="44" height="44" alt="Tether USDT"></div><h2>USDT</h2><p>Only on BNB Smart Chain (BEP20).</p>
    <div class="pic"><img src="usdt-qr.png" width="200" height="200" alt="QR code of the USDT address on BNB Smart Chain"></div>
    <code id="addr">0x7289D99694313f266b99412D3940e657aBEC4640</code><button class="btn" id="copy" aria-live="polite">Copy address</button></section>
  </div>
