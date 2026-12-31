@@ -16,7 +16,7 @@ and your PC and phone working together.
 <a href="DONATE.md"><img src="docs/donate/donate-button.svg" height="56" alt="Donate to FluxDM"></a><br>
 <sub>FluxDM is free. Any amount helps, by card, Whish or USDT.</sub>
 
-<a href="https://sirmdigital.github.io/fluxdm-releases/ad/"><img src="docs/ad/fluxdm-ad.jpg" width="300" alt="Watch the FluxDM video (20 seconds)"></a><br>
+<a href="https://sirmdigital.github.io/fluxdm-releases/ad/"><img src="docs/ad/video-cover.jpg" width="300" alt="Watch the FluxDM video (20 seconds)"></a><br>
 <sub>&#9654; Watch the video (20 s) &middot; Music: <a href="https://ncs.io/underskin">WHVTHEDUCK - underskin</a>, provided by NoCopyrightSounds</sub>
 
 <img src="docs/screenshots/pc-main.png" width="900" alt="FluxDM main window with downloads, game artwork and the details panel">
